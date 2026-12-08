@@ -104,6 +104,9 @@ const seen = new Set();
 for (const dir of parseable.split(/\r?\n/).filter(Boolean)) {
   if (relative(web, dir) === "" || !existsSync(join(dir, "package.json"))) continue;
   const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+  // A package built for one system (`os`, `cpu`) is a native program of the build tools, a different one on each
+  // machine: none of them reaches the browser, and listing the one of this machine would make the file differ.
+  if (pkg.os || pkg.cpu) continue;
   const id = `${pkg.name}@${pkg.version}`;
   if (seen.has(id)) continue;
   seen.add(id);
