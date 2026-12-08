@@ -117,7 +117,9 @@ for (const dir of parseable.split(/\r?\n/).filter(Boolean)) {
     note: files.length ? "" : "The package ships no licence file; its package.json declares " + licence + "." });
 }
 
-entries.sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
+// By code unit, not by the rules of a language: the order must be the same on every machine that checks the file.
+const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+entries.sort((a, b) => order(a.kind, b.kind) || order(a.name, b.name) || order(a.version, b.version));
 const lines = [
   "THIRD-PARTY NOTICES",
   "",
@@ -149,7 +151,11 @@ if (problems.length) {
 if (check) {
   const old = existsSync(out) ? readFileSync(out, "utf8") : "";
   if (old !== text) {
+    const was = old.split("\n");
+    const now = text.split("\n");
+    const at = now.findIndex((l, i) => l !== was[i]);
     console.error("THIRD_PARTY_NOTICES is out of date: run bash deploy/licenses.sh and commit it");
+    console.error(`first difference at line ${at + 1}: in the file "${was[at] ?? "(end)"}", generated "${now[at] ?? "(end)"}"`);
     process.exit(1);
   }
   console.log("THIRD_PARTY_NOTICES is up to date");
