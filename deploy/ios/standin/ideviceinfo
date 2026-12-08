@@ -1,0 +1,24 @@
+#!/bin/sh
+# Stand-in for ideviceinfo on a test machine: the values of the fixed device for the keys the agent reads.
+S=/run/ios-standin
+echo "ideviceinfo $*" >> "$S/calls.log"
+key=""
+simple=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -k) key="$2"; shift ;;
+        -s) simple=1 ;;
+    esac
+    shift
+done
+# Without the simple connection (-s) the real tool pairs with a device that does not trust the host yet: the
+# trust dialog would appear on the phone. The test asserts this file never exists.
+if [ "$simple" != 1 ] && [ ! -f "$S/trusted" ]; then
+    touch "$S/autopair"
+fi
+case "$key" in
+    DeviceName) echo "Stand-in iPhone" ;;
+    ProductType) echo "iPhone17,1" ;;
+    ProductVersion) echo "26.0.1" ;;
+    *) echo "ERROR: no such key" >&2; exit 1 ;;
+esac

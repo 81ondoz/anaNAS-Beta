@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/users.user.update.json",
+  "title": "users.user.update",
+  "description": "Replace the supplementary groups of a NAS user. Every group must be an anaNAS group.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","groups"],"properties":{"name":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"},"groups":{"type":"array","maxItems":64,"uniqueItems":true,"items":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"}}}},
+    "result": {"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string"}}}
+  }
+}

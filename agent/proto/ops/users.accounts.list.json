@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/users.accounts.list.json",
+  "title": "users.accounts.list",
+  "description": "The host-side record of the accounts anaNAS made (/var/lib/ananas/accounts.json, since 1.11,): only these may be changed or deleted, and high_uid and high_gid are the highest IDs ever made, so a backend with an empty database never hands one out again.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false},
+    "result": {"type":"object","additionalProperties":false,"required":["users","groups","high_uid","high_gid"],"properties":{
+      "users":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["name","uid"],"properties":{"name":{"type":"string"},"uid":{"type":"integer"}}}},
+      "groups":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["name","gid"],"properties":{"name":{"type":"string"},"gid":{"type":"integer"}}}},
+      "high_uid":{"type":"integer","minimum":0,"description":"0 when anaNAS never made a user on this host."},
+      "high_gid":{"type":"integer","minimum":0}
+    }}
+  }
+}

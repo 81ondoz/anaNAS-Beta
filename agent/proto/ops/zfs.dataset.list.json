@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.dataset.list.json",
+  "title": "zfs.dataset.list",
+  "description": "File systems and volumes under the NAS pools.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$",
+          "description": "List this dataset and its descendants; every NAS pool when omitted."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "datasets"
+      ],
+      "properties": {
+        "datasets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "pool",
+              "type",
+              "used_bytes",
+              "available_bytes",
+              "referenced_bytes",
+              "mountpoint",
+              "mounted",
+              "compression",
+              "compress_ratio",
+              "record_size_bytes",
+              "quota_bytes",
+              "refquota_bytes",
+              "reservation_bytes",
+              "encryption",
+              "key_status",
+              "readonly",
+              "atime",
+              "sharenfs",
+              "sharesmb",
+              "origin",
+              "created"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "pool": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+              },
+              "type": {
+                "enum": [
+                  "filesystem",
+                  "volume"
+                ]
+              },
+              "used_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "available_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "referenced_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mountpoint": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A path, 'none' or 'legacy'; null for volumes"
+              },
+              "mounted": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "compression": {
+                "type": "string"
+              },
+              "compress_ratio": {
+                "type": "number",
+                "minimum": 0
+              },
+              "record_size_bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "quota_bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "0 means no quota"
+              },
+              "refquota_bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "reservation_bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "encryption": {
+                "type": "string"
+              },
+              "key_status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "readonly": {
+                "type": "boolean"
+              },
+              "atime": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sharenfs": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sharesmb": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "origin": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "created": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Unix time"
+              },
+              "lock_until": {
+                "type": "string",
+                "description": "The lock date in force (ananas:lock-until, set here or inherited, contract 1.13); absent when none"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

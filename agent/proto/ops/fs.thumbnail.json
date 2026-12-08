@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/fs.thumbnail.json",
+  "title": "fs.thumbnail",
+  "description": "Binary out: a JPEG of a raster image (PNG, JPEG, GIF), decoded by Go code in the child.",
+  "x-ananas-stream": false,
+  "x-ananas-binary": "out",
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["account","dataset","path"],"properties":{"account":{"type":"string","pattern":"^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"},"dataset":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"path":{"type":"string","maxLength":4096},"size":{"type":"integer","minimum":16,"maximum":512}}},
+    "result": {"type":"object","additionalProperties":false,"required":["type","width","height","size"],"properties":{"type":{"const":"image/jpeg"},"width":{"type":"integer"},"height":{"type":"integer"},"size":{"type":"integer"}}}
+  }
+}

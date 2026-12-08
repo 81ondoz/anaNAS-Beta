@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/response.schema.json",
+  "title": "Operation response",
+  "description": "Body of every non-streaming reply. Streaming operations reply with text/event-stream: each 'sample' event carries one result object of the operation; a final 'error' event carries an error object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "request_id"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "result": {},
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "bad_request",
+            "invalid_params",
+            "forbidden_pool",
+            "forbidden",
+            "unknown_op",
+            "not_found",
+            "not_installed",
+            "exec_failed",
+            "audit_failed",
+            "internal"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "ok": {
+          "const": true
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    {
+      "properties": {
+        "ok": {
+          "const": false
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "not": {
+        "required": [
+          "result"
+        ]
+      }
+    }
+  ]
+}

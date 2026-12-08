@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.remote.create.json",
+  "title": "cloud.remote.create",
+  "description": "Create a cloud account, or sign in again with replace. OAuth: the pasted address; iCloud: Apple ID and password (then cloud.remote.verify); WebDAV: address and credentials. Never audited.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "type"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        },
+        "type": {
+          "enum": [
+            "onedrive",
+            "drive",
+            "iclouddrive",
+            "webdav"
+          ]
+        },
+        "replace": {
+          "type": "boolean"
+        },
+        "redirect_url": {
+          "type": "string",
+          "maxLength": 4096,
+          "x-ananas-secret": true
+        },
+        "apple_id": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 256,
+          "x-ananas-secret": true
+        },
+        "service": {
+          "enum": [
+            "drive",
+            "photos"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "user": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "vendor": {
+          "enum": [
+            "rclone",
+            "nextcloud",
+            "owncloud",
+            "other"
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "type",
+        "state"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "ready",
+            "pending_code"
+          ]
+        },
+        "authenticated_at": {
+          "type": "string"
+        },
+        "session_expires_at": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

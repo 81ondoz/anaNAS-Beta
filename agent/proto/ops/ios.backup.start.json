@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/ios.backup.start.json",
+  "title": "ios.backup.start",
+  "description": "Job: a backup of one device over USB into its dataset <pool>/backup/ios/<udid>, as the service user. Without full, the tool continues the last backup in the dataset (incremental); full forces a complete backup. The device keeps its own backup password: none is needed here.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid", "dataset"],
+      "properties": {
+        "udid": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{40}|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16})$"
+        },
+        "dataset": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*(/[A-Za-z0-9_.:-]+)+$"
+        },
+        "full": {"type": "boolean"}
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["job_id", "state", "mode"],
+      "properties": {
+        "job_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+        "state": {"type": "string"},
+        "mode": {"enum": ["full", "incremental"]}
+      }
+    }
+  }
+}

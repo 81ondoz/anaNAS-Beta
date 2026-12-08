@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/net.apply.json",
+  "title": "net.apply",
+  "description": "Applies the whole NAS network model with confirm-or-revert: the previous model comes back by itself after confirm_seconds unless net.confirm arrives, and at once when a check fails. check compares only (drift).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model"],
+      "properties": {
+        "model": {"$ref": "#/$defs/model"},
+        "confirm_seconds": {"type": "integer", "minimum": 30, "maximum": 900},
+        "check": {"type": "boolean"}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "exclusive", "multichannel", "bonds", "networks"],
+      "properties": {
+        "name": {"type": "string", "maxLength": 15},
+        "exclusive": {"type": "boolean"},
+        "multichannel": {"type": "boolean"},
+        "bonds": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "mode", "ports"],
+            "properties": {
+              "name": {"type": "string", "maxLength": 15},
+              "mode": {"enum": ["active-backup", "802.3ad"]},
+              "ports": {"type": "array", "maxItems": 8, "items": {"type": "string", "maxLength": 15}}
+            }
+          }
+        },
+        "networks": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "device"],
+            "properties": {
+              "id": {"type": "string", "maxLength": 16},
+              "device": {"type": "string", "maxLength": 15},
+              "vlan": {"type": "integer", "minimum": 0, "maximum": 4094},
+              "address": {"type": "string", "maxLength": 18},
+              "dhcp": {"type": "boolean"},
+              "gateway": {"type": "string", "maxLength": 15},
+              "mtu": {"type": "integer", "minimum": 0, "maximum": 9000},
+              "check_target": {"type": "string", "maxLength": 15}
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changed", "pending", "leases"],
+      "properties": {
+        "changed": {"type": "array", "items": {"type": "string"}},
+        "pending": {"type": "boolean"},
+        "revert_at": {"type": "string", "format": "date-time"},
+        "leases": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    }
+  }
+}

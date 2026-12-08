@@ -1,0 +1,25 @@
+Separate programs shipped in the agent package
+
+The agent package (ananas-agent) also ships these programs and libraries. They run as separate programs, called
+by the agent; anaNAS does not link them into its own code.
+
+- rclone v1.75.2 (/opt/ananas/bin/rclone): MIT. The official release binary, unmodified, checked against
+  deploy/rclone/SHA256SUMS. Its licence text follows; the licences of the Go modules compiled into it are listed
+  in its source at https://github.com/rclone/rclone (go.mod).
+- libplist 2.8.1, libimobiledevice-glue 1.3.3, libusbmuxd 2.1.1, libtatsu 1.1.1 and libimobiledevice 1.4.0
+  (/opt/ananas/ios: the libraries and the tools idevice_id, ideviceinfo, idevicepair, idevicebackup2):
+  LGPL-2.1-or-later. Built from the upstream release tarballs of https://github.com/libimobiledevice, unmodified,
+  as shared libraries (each can be replaced by another build of the same library). Their COPYING files are in
+  /opt/ananas/ios/licenses; the text of the licence follows.
+
+Source offer. The complete corresponding source of the libimobiledevice libraries and tools above is published
+beside every anaNAS release that ships them, in the same place as the release (ananas-ios-sources-1.4.0.tar.gz:
+the five upstream tarballs, their SHA-256 sums and the build script deploy/ios/build-libimobiledevice.sh), and the
+build script is in the anaNAS source repository. For at least three years after the last release that shipped
+them, the maintainer also sends that source to anyone who asks, for no more than the cost of the copy: open an
+issue on the anaNAS repository or use its private contact.
+
+The source of anaNAS itself (AGPL-3.0-only) is the repository named in the "About" page of the interface.
+
+The NAS engine (Samba, NFS, wsdd2, Avahi, smartmontools, NUT, usbmuxd, ZFS) is not shipped by anaNAS: the Debian
+and Proxmox VE packages of the host provide it, under their own licences.

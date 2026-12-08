@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/fs.write.json",
+  "title": "fs.write",
+  "description": "Binary in: append the body to the upload staged in .ananas-upload of the dataset at offset; the final chunk renames it to path (refused when it exists unless overwrite). Audited once per file.",
+  "x-ananas-stream": false,
+  "x-ananas-binary": "in",
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["account","dataset","path","upload_id","offset"],"properties":{"account":{"type":"string","pattern":"^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"},"dataset":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"path":{"type":"string","maxLength":4096},"upload_id":{"type":"string","pattern":"^[0-9a-f]{32}$"},"offset":{"type":"integer","minimum":0},"final":{"type":"boolean"},"overwrite":{"type":"boolean"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["path","size","done"],"properties":{"path":{"type":"string"},"size":{"type":"integer"},"done":{"type":"boolean"}}}
+  }
+}

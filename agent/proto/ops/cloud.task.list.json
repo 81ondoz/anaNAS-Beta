@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.task.list.json",
+  "title": "cloud.task.list",
+  "description": "The sync tasks saved on the host.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tasks"
+      ],
+      "properties": {
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "remote",
+              "remote_path",
+              "dataset",
+              "path",
+              "account",
+              "mode",
+              "include",
+              "exclude",
+              "max_delete"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,30}$"
+              },
+              "remote": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,30}$"
+              },
+              "remote_path": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "path": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "dataset": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"
+              },
+              "account": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,30}$"
+              },
+              "mode": {
+                "enum": [
+                  "push",
+                  "pull",
+                  "bisync"
+                ]
+              },
+              "include": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "maxItems": 200,
+                "items": {
+                  "type": "string",
+                  "maxLength": 1024
+                }
+              },
+              "exclude": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "maxItems": 200,
+                "items": {
+                  "type": "string",
+                  "maxLength": 1024
+                }
+              },
+              "max_delete": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "versions_path": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "bwlimit": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "conflict": {
+                "enum": [
+                  "newer",
+                  "older",
+                  "larger",
+                  "smaller",
+                  "path1",
+                  "path2",
+                  "none"
+                ]
+              },
+              "presync_keep": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "experimental": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

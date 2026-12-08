@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stand-in for idevice_id on a test machine: one fixed device, never a real one.
+S=/run/ios-standin
+echo "idevice_id $*" >> "$S/calls.log"
+echo "00008110-001A2B3C4D5E6F70"

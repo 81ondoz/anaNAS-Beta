@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.snapshot.diff.json",
+  "title": "zfs.snapshot.diff",
+  "description": "The paths of a servable, mounted dataset changed since one of its snapshots (zfs diff -FH; contract 1.13,), relative to the dataset's root; .zfs, the recycle bins, the upload area and the canaries are left out; at most 10000 (truncated).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["snapshot"],"properties":{"snapshot":{"type":"string","maxLength":356}}},
+    "result": {"type":"object","additionalProperties":false,"required":["snapshot","dataset","changes","truncated"],"properties":{
+      "snapshot":{"type":"string"},"dataset":{"type":"string"},"truncated":{"type":"boolean"},
+      "changes":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["change","type","path"],"properties":{
+        "change":{"enum":["modified","added","removed","renamed"]},"type":{"enum":["file","directory","link","other"]},
+        "path":{"type":"string"},"new_path":{"type":"string"}}}}}}
+  }
+}

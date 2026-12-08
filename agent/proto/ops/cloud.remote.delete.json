@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.remote.delete.json",
+  "title": "cloud.remote.delete",
+  "description": "Remove a cloud account that no task uses.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

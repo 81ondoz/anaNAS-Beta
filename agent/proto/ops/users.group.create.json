@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/users.group.create.json",
+  "title": "users.group.create",
+  "description": "Create a NAS group with the GID chosen by the backend (2000-59999, unused on the host).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","gid"],"properties":{"name":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"},"gid":{"type":"integer","minimum":2000,"maximum":59999}}},
+    "result": {"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string"}}}
+  }
+}

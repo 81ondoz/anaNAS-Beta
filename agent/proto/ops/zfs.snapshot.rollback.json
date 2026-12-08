@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.snapshot.rollback.json",
+  "title": "zfs.snapshot.rollback",
+  "description": "Roll a dataset back to a snapshot. confirm_name must equal snapshot exactly; destroy_newer also destroys newer snapshots.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["snapshot","confirm_name"],"properties":{"snapshot":{"type":"string","maxLength":356,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*@[A-Za-z0-9][A-Za-z0-9_.:-]*$"},"confirm_name":{"type":"string","maxLength":356},"destroy_newer":{"type":"boolean","default":false}}},
+    "result": {"type":"object","additionalProperties":false,"required":["snapshot"],"properties":{"snapshot":{"type":"string"}}}
+  }
+}

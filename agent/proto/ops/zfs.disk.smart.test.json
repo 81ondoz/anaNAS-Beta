@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.disk.smart.test.json",
+  "title": "zfs.disk.smart.test",
+  "description": "Start a SMART self-test (short or long) on one listed disk; busy if the disk refuses it.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disk",
+        "type"
+      ],
+      "properties": {
+        "disk": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$",
+          "description": "Name under /dev/disk/by-id"
+        },
+        "type": {
+          "enum": [
+            "short",
+            "long"
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disk",
+        "type",
+        "started"
+      ],
+      "properties": {
+        "disk": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "started": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

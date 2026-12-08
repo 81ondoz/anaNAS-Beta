@@ -1,0 +1,154 @@
+#!/bin/sh
+# Stand-in for idevicebackup2 on a test machine. It writes no device data: a backup is a folder with
+# the marker files and a runs log that records the mode of every run ("full" or "incremental"). It behaves like
+# the 1.4.0 tool where the agent depends on it (tools/idevicebackup2.c):
+# - encryption reads standard input only in interactive mode (-i); without it the tool stops with "Can't get
+#   password input in non-interactive mode" and exit status 255; "on" asks twice and refuses two different lines;
+# - restore reads <dir>/<udid>/Info.plist and Status.plist (finished), asks for the password of an encrypted
+#   backup only with -i (else "a backup password is required"), may write into the backup folder, and ends with
+#   "Restore Successful." or "Restore Failed (Error Code N)."; switches "findmy" and "device-password";
+# - a backup redraws its progress bar with a carriage return and no newline (megabytes of it), and prints
+#   "Backup Successful." or "Backup Failed (Error Code N)." at the end.
+# It keeps what it read for the test to compare; no argument or environment variable of the caller is trusted.
+# Behaviour switches are files in /run/ios-standin: "fail" makes a backup end with an error line, "trusted" is the
+# answer of the pairing, "slow" holds a number of seconds the backup, the restore or an encryption change waits
+# before it ends (the acceptance stops the job or restarts the agent or the backend meanwhile, deploy/accept-ios.sh).
+S=/run/ios-standin
+echo "idevicebackup2 $*" >> "$S/calls.log"
+interactive=0
+udid=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -v) echo "idevicebackup2 1.4.0"; exit 0 ;;
+        -i) interactive=1; shift ;;
+        -u) udid="$2"; shift 2 ;;
+        -*) echo "ERROR: unexpected option $1" >&2; exit 2 ;;
+        *) break ;;
+    esac
+done
+[ -n "$udid" ] || { echo "ERROR: no device" >&2; exit 2; }
+cmd="$1"
+slow() { [ ! -f "$S/slow" ] || sleep "$(cat "$S/slow")"; }
+if [ "$cmd" = "encryption" ]; then
+    action="$2"
+    if [ "$interactive" != 1 ]; then
+        echo "ERROR: Can't get password input in non-interactive mode. Either pass password(s) on the command line, or enable interactive mode with -i or --interactive."
+        exit 255
+    fi
+    n=$(ls "$S" | grep -c '^stdin\.') || true
+    cat > "$S/stdin.$action.$n"
+    slow
+    env > "$S/env.$action.$n"
+    if [ "$action" = "on" ]; then
+        printf 'Enter new backup password: ****\n' >&2
+        printf 'Enter new backup password (repeat): ****\n' >&2
+        first=$(sed -n 1p "$S/stdin.$action.$n")
+        second=$(sed -n 2p "$S/stdin.$action.$n")
+        if [ "$first" != "$second" ]; then echo "ERROR: passwords don't match"; exit 255; fi
+        if [ -f "$S/encrypted" ]; then echo "ERROR: Backup encryption is already enabled. Aborting."; exit 255; fi
+        touch "$S/encrypted"
+        echo "Backup encryption has been enabled successfully."
+        exit 0
+    fi
+    printf 'Enter current backup password: ****\n' >&2
+    if [ ! -f "$S/encrypted" ]; then echo "ERROR: Backup encryption is not enabled. Aborting."; exit 255; fi
+    rm -f "$S/encrypted"
+    echo "Backup encryption has been disabled successfully."
+    exit 0
+fi
+if [ "$cmd" = "restore" ]; then
+    shift
+    opts=""
+    dir=""
+    reboot=1
+    for a in "$@"; do
+        case "$a" in
+            --system|--settings|--remove|--skip-apps|--copy) opts="$opts $a" ;;
+            --no-reboot) reboot=0; opts="$opts $a" ;;
+            --password) echo "ERROR: the stand-in refuses a password on the command line"; exit 2 ;;
+            -*) echo "ERROR: unexpected option $a" >&2; exit 2 ;;
+            *) dir="$a" ;;
+        esac
+    done
+    echo "$opts" > "$S/restore.opts"
+    env > "$S/env.restore"
+    if [ ! -f "$dir/$udid/Info.plist" ]; then
+        echo "ERROR: Backup directory \"$dir\" is invalid. No Info.plist found for UDID $udid."
+        exit 255
+    fi
+    # Manifest.plist IsEncrypted: the stand-in marks an encrypted backup with the file "encrypted".
+    if [ -f "$dir/$udid/encrypted" ]; then
+        if [ "$interactive" != 1 ]; then
+            echo "ERROR: a backup password is required to restore an encrypted backup. Cannot continue."
+            exit 255
+        fi
+        printf 'Enter backup password: ' >&2
+        IFS= read -r pw || pw=""
+        echo "$pw" > "$S/stdin.restore"
+        echo "$pw" | sed 's/./*/g' >&2
+        # The real tool reads nothing more; the stand-in checks that its input is still open (the job keeps it
+        # open until the tool has ended, since the real reader spins at the end of its input).
+        rc=0
+        timeout 1 sh -c 'IFS= read -r more' || rc=$?
+        case "$rc" in
+            0) echo "more" ;;
+            124) echo "open" ;;
+            *) echo "eof" ;;
+        esac > "$S/stdin.restore.after"
+        if [ "$pw" != "$(cat "$S/device-password" 2>/dev/null)" ]; then
+            echo "ErrorCode 207: Invalid password (stand-in text: the device writes its own)"
+            echo "Restore Failed (Error Code 207)."
+            exit 49
+        fi
+    fi
+    if ! grep -q finished "$dir/$udid/Status.plist" 2>/dev/null; then
+        echo "ERROR: Cannot ensure we restore from a successful backup. Aborting."
+        echo "Operation Failed."
+        exit 0
+    fi
+    if [ -f "$S/findmy" ]; then
+        echo "ErrorCode 211: Find My must be turned off (stand-in text: the device writes its own)"
+        echo "Restore Failed (Error Code 211)."
+        exit 45
+    fi
+    # The device may ask the host to write into the backup folder: the stand-in does, so a read-only folder fails.
+    slow
+    echo "restored $opts" >> "$dir/$udid/restored.log" || { echo "ERROR: Could not write to the backup folder"; exit 255; }
+    awk 'BEGIN { for (i = 0; i < 2000; i++) printf "\r[==========          ]  50%%     " }'
+    printf '\r[====================] 100%% Finished\n'
+    [ "$reboot" = 1 ] && echo "The device should reboot now."
+    echo "Restore Successful."
+    exit 0
+fi
+if [ "$cmd" != "backup" ]; then
+    echo "ERROR: Unsupported command '$cmd'." >&2
+    exit 2
+fi
+shift
+mode="incremental"
+dir=""
+for a in "$@"; do
+    case "$a" in
+        --full) mode="full" ;;
+        *) dir="$a" ;;
+    esac
+done
+mkdir -p "$dir/$udid" || exit 255
+# About 2.4 MB of progress without a newline, as the real tool prints per received block.
+awk 'BEGIN { for (i = 0; i < 30000; i++) printf "\r[=====================                             ]  42%% (%d MB/4.0 GB)     ", i }'
+printf '\r[==================================================] 100%% Finished\n'
+echo "Received 3 files from device."
+echo "$mode" >> "$dir/$udid/runs.log"
+touch "$dir/$udid/Info.plist" "$dir/$udid/Manifest.db"
+# Manifest.plist IsEncrypted: the device encrypts the backup itself once encryption is on.
+if [ -f "$S/encrypted" ]; then touch "$dir/$udid/encrypted"; else rm -f "$dir/$udid/encrypted"; fi
+slow
+echo "SnapshotState unfinished" > "$dir/$udid/Status.plist"
+if [ -f "$S/fail" ]; then
+    echo "ERROR: Could not receive from mobilebackup2 (-1)"
+    echo "Backup Failed (Error Code 1)."
+    exit 255
+fi
+echo "SnapshotState finished" > "$dir/$udid/Status.plist"
+echo "Backup Successful."
+exit 0

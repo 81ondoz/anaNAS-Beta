@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/ios.devices.list.json",
+  "title": "ios.devices.list",
+  "description": "The iPhones and iPads plugged into the host over USB, with the version of libimobiledevice that answers and whether each device trusts the host. Runs the tools as the service user; read only.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tools_version", "devices"],
+      "properties": {
+        "tools_version": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "devices": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["udid", "name", "model", "ios_version", "paired"],
+            "properties": {
+              "udid": {
+                "type": "string",
+                "pattern": "^(?:[0-9A-Fa-f]{40}|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16})$"
+              },
+              "name": {"type": "string", "maxLength": 128},
+              "model": {"type": "string", "maxLength": 64},
+              "ios_version": {"type": "string", "maxLength": 32},
+              "paired": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

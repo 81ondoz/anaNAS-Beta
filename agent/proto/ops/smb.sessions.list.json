@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/smb.sessions.list.json",
+  "title": "smb.sessions.list",
+  "description": "Open SMB sessions with the shares each one uses.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":[],"properties":{}},
+    "result": {"type":"object","additionalProperties":false,"required":["sessions"],"properties":{"sessions":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["session_id","pid","user","machine","address","dialect","encrypted","signed","connected_at","shares"],"properties":{"session_id":{"type":"string"},"pid":{"type":"integer"},"user":{"type":"string"},"machine":{"type":"string"},"address":{"type":"string"},"dialect":{"type":"string"},"encrypted":{"type":"boolean"},"signed":{"type":"boolean"},"connected_at":{"type":"string"},"shares":{"type":"array","items":{"type":"string"}}}}}}}
+  }
+}

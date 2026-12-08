@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.snapshot.create.json",
+  "title": "zfs.snapshot.create",
+  "description": "Take a snapshot of a dataset of a NAS pool.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["dataset","name"],"properties":{"dataset":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"name":{"type":"string","maxLength":100,"pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]*$"},"recursive":{"type":"boolean","default":false}}},
+    "result": {"type":"object","additionalProperties":false,"required":["snapshot"],"properties":{"snapshot":{"type":"string"}}}
+  }
+}

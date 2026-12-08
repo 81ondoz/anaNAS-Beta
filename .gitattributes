@@ -1,0 +1,11 @@
+*.sh text eol=lf
+*.go text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+deploy/agent/** text eol=lf
+agent/proto/**/*.json text eol=lf
+agent/**/testdata/** -text
+deploy/api/** text eol=lf
+*.sql text eol=lf
+*.yaml text eol=lf
+deploy/ios/standin/* text eol=lf

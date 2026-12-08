@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/smb.config.read.json",
+  "title": "smb.config.read",
+  "description": "Effective Samba configuration as normalised by testparm. Read-only: shows what exists on the host.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "installed",
+        "global",
+        "shares"
+      ],
+      "properties": {
+        "installed": {
+          "type": "boolean",
+          "description": "false when Samba is not installed; global and shares are then empty"
+        },
+        "global": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "shares": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "parameters"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

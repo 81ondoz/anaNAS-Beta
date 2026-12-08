@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/nfs.exports.apply.json",
+  "title": "nfs.exports.apply",
+  "description": "Generate /etc/exports.d/ananas.exports from the model and reload the export table. Every export carries mp: an unmounted dataset is not offered.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exports"
+      ],
+      "properties": {
+        "exports": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dataset",
+              "clients"
+            ],
+            "properties": {
+              "dataset": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"
+              },
+              "squash": {
+                "enum": [
+                  "root",
+                  "all",
+                  "none"
+                ],
+                "description": "Default root"
+              },
+              "group": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,30}$",
+                "description": "With squash all: the anaNAS group every client is mapped to (the read-write group of the share)"
+              },
+              "clients": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 32,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "client",
+                    "access"
+                  ],
+                  "properties": {
+                    "client": {
+                      "type": "string",
+                      "maxLength": 43,
+                      "pattern": "^[0-9A-Fa-f:.]+(/[0-9]{1,3})?$",
+                      "description": "An address or a CIDR network"
+                    },
+                    "access": {
+                      "enum": [
+                        "rw",
+                        "ro"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "check": {
+          "type": "boolean",
+          "description": "Compare the rendered file with the live one and write nothing (drift detection)"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exports"
+      ],
+      "properties": {
+        "exports": {
+          "type": "integer"
+        },
+        "changed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+[Unit]
+Description=anaNAS host agent
+Documentation=https://github.com/81ondoz/ananas
+After=network-online.target zfs-mount.service zfs.target
+Wants=network-online.target
+ConditionPathExists=/etc/ananas/agent.yaml
+
+[Service]
+Type=simple
+ExecStart=/opt/ananas/bin/ananas-agent serve --config /etc/ananas/agent.yaml
+Restart=on-failure
+RestartSec=5
+UMask=0077
+LogsDirectory=ananas
+LogsDirectoryMode=0750
+
+# Sized from measurements (deploy/perf.sh shows the current ones). The agent waits on commands and
+# sockets: four threads of Go code are plenty, whatever the number of CPUs of the host. GOMEMLIMIT only makes the
+# collector work harder near it; MemoryHigh makes the kernel reclaim from the unit (the agent, its fs-child
+# processes and the commands it runs; jobs are units of their own) and slow it down, never kill it. 512 MiB is the
+# agent plus three thumbnails of the largest picture allowed. File data on ZFS lives in the ARC, outside this count.
+Environment=GOMAXPROCS=4
+Environment=GOMEMLIMIT=192MiB
+MemoryHigh=512M
+
+# The agent runs as root because ZFS and service management need it.
+#
+# It must stay in the host mount namespace. Options that give the service a private or read-only view of the
+# file system (ProtectSystem, ProtectHome, PrivateTmp, ReadOnlyPaths, ProtectKernel*, ProtectControlGroups,
+# PrivateDevices, ...) are deliberately absent: with them ZFS reports every dataset as readonly=on, because it
+# reads the mount options the service sees, and datasets mounted by the agent would not appear on the host.
+# RestrictSUIDSGID is absent too: the root of a share is a set-group-ID directory (smb.share.prepare).
+# agent/internal/app tests that none of them comes back.
+NoNewPrivileges=yes
+# AF_PACKET: the ARP probe that an address is free before it becomes a NAS address.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK AF_PACKET
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

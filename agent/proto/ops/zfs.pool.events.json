@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.pool.events.json",
+  "title": "zfs.pool.events",
+  "description": "Events of the ZFS event queue (zpool events) of the NAS pools after an eid: device errors, state changes, scrub and resilver ends. eid starts again at boot.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "after": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "events",
+        "last_eid"
+      ],
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "eid",
+              "time",
+              "class",
+              "pool"
+            ],
+            "properties": {
+              "eid": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "class": {
+                "type": "string"
+              },
+              "pool": {
+                "type": "string"
+              },
+              "vdev_path": {
+                "type": "string"
+              },
+              "vdev_state": {
+                "type": "string"
+              },
+              "vdev_laststate": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "last_eid": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

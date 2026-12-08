@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/ios.backup.encryption.json",
+  "title": "ios.backup.encryption",
+  "description": "Turn the encryption of the device's backups on (enabled true: password is the new backup password, the device asks for its passcode) or off (enabled false: password is the current one). The password is 1 to 255 printable ASCII characters: idevicebackup2 drops any other byte without a word. The password reaches the tool on standard input only; it is never audited, never on a command line and never returned. Synchronous.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid", "enabled", "password"],
+      "properties": {
+        "udid": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{40}|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16})$"
+        },
+        "enabled": {"type": "boolean"},
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\x20-\\x7e]+$",
+          "x-ananas-secret": true
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid", "enabled"],
+      "properties": {
+        "udid": {"type": "string", "maxLength": 64},
+        "enabled": {"type": "boolean"}
+      }
+    }
+  }
+}

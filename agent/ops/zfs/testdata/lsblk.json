@@ -1,0 +1,20 @@
+{"blockdevices":[
+ {"name":"sda","type":"disk","size":21474836480,"model":"QEMU HARDDISK","serial":"drive-scsi0","fstype":null,"mountpoints":[null],"id-link":"scsi-0QEMU_QEMU_HARDDISK_drive-scsi0",
+  "children":[{"name":"sda1","type":"part","size":21340601856,"fstype":"ext4","mountpoints":["/"],"id-link":"scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-part1"}]},
+ {"name":"sdb","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"drive-scsi1","fstype":null,"mountpoints":[],"id-link":"scsi-free1"},
+ {"name":"sdc","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"drive-scsi2","fstype":null,"mountpoints":[null],"id-link":"scsi-free2"},
+ {"name":"sdd","type":"disk","size":8589934592,"model":null,"serial":null,"fstype":null,"mountpoints":[null],"id-link":"scsi-free3"},
+ {"name":"sde","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"drive-scsi4","fstype":null,"mountpoints":[null],"id-link":"scsi-free4"},
+ {"name":"sdf","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"drive-scsi5","fstype":"zfs_member","mountpoints":[null],"id-link":"scsi-zfsmember"},
+ {"name":"sdg","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"drive-scsi6","fstype":null,"mountpoints":["/mnt/x"],"id-link":"scsi-mounted"},
+ {"name":"sdh","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"drive-scsi7","fstype":null,"mountpoints":[null],"id-link":"scsi-lvm",
+  "children":[{"name":"vg-lv","type":"lvm","size":8589934592,"fstype":null,"mountpoints":[null]}]},
+ {"name":"sdi","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"drive-scsi8","fstype":null,"mountpoints":[null],"id-link":null},
+ {"name":"sdj","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"s9","fstype":"swap","mountpoints":[null],"id-link":"scsi-swap"},
+ {"name":"sdk","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"s10","fstype":"linux_raid_member","mountpoints":[null],"id-link":"scsi-raidmember"},
+ {"name":"sdl","type":"disk","size":8589934592,"model":"QEMU HARDDISK","serial":"s11","fstype":"crypto_LUKS","mountpoints":[null],"id-link":"scsi-luks"},
+ {"name":"loop0","type":"loop","size":8589934592,"model":null,"serial":null,"fstype":null,"mountpoints":[null],"id-link":"scsi-loopdev"},
+ {"name":"dm-0","type":"mpath","size":8589934592,"model":null,"serial":null,"fstype":null,"mountpoints":[null],"id-link":"scsi-mpathdev"},
+ {"name":"sdm","type":"disk","size":0,"model":"Card Reader","serial":null,"fstype":null,"mountpoints":[null],"id-link":"scsi-nomedia"},
+ {"name":"sr0","type":"rom","size":1073741312,"model":"QEMU DVD-ROM","serial":"QM00003","fstype":null,"mountpoints":[null],"id-link":"ata-QEMU_DVD-ROM_QM00003"}
+]}

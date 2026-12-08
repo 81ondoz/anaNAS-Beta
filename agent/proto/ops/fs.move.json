@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/fs.move.json",
+  "title": "fs.move",
+  "description": "Move or rename inside one share; refused when the target exists unless overwrite.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["account","dataset","src","dst"],"properties":{"account":{"type":"string","pattern":"^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"},"dataset":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"src":{"type":"string","maxLength":4096},"dst":{"type":"string","maxLength":4096},"overwrite":{"type":"boolean"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["path"],"properties":{"path":{"type":"string"}}}
+  }
+}

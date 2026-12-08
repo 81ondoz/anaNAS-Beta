@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/smb.user.setenabled.json",
+  "title": "smb.user.setenabled",
+  "description": "Enable or disable the Samba account of a NAS user.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","enabled"],"properties":{"name":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"},"enabled":{"type":"boolean"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string"}}}
+  }
+}

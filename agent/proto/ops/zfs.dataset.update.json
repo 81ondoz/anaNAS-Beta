@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.dataset.update.json",
+  "title": "zfs.dataset.update",
+  "description": "Set or inherit properties of a dataset of a NAS pool.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","properties"],"properties":{"name":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"properties":{"type":"object","additionalProperties":false,"minProperties":1,"properties":{"compression":{"enum":["lz4","zstd","off","inherit"]},"recordsize":{"enum":["4K","8K","16K","32K","64K","128K","256K","512K","1M","inherit"]},"atime":{"enum":["on","off","inherit"]},"quota_bytes":{"type":"integer","minimum":0,"description":"0 means none"},"refquota_bytes":{"type":"integer","minimum":0,"description":"0 means none"},"reservation_bytes":{"type":"integer","minimum":0,"description":"0 means none"}}}}},
+    "result": {"type":"object","additionalProperties":false,"required":["dataset"],"properties":{"dataset":{"type":"string"}}}
+  }
+}

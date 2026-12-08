@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.snapshot.clone.json",
+  "title": "zfs.snapshot.clone",
+  "description": "Clone a snapshot into a new dataset of the same pool.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["snapshot","target"],"properties":{"snapshot":{"type":"string","maxLength":356,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*@[A-Za-z0-9][A-Za-z0-9_.:-]*$"},"target":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["dataset"],"properties":{"dataset":{"type":"string"}}}
+  }
+}

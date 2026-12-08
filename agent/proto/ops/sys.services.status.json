@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.services.status.json",
+  "title": "sys.services.status",
+  "description": "State of the NAS services anaNAS manages, as reported by systemd.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "services": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "smbd",
+              "nmbd",
+              "nfs-server",
+              "wsdd2",
+              "avahi-daemon",
+              "nut-monitor",
+              "usbmuxd"
+            ]
+          },
+          "description": "Services to report; all of them when omitted.",
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "services"
+      ],
+      "properties": {
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "unit",
+              "installed",
+              "load_state",
+              "active_state",
+              "sub_state",
+              "unit_file_state"
+            ],
+            "properties": {
+              "name": {
+                "enum": [
+                  "smbd",
+                  "nmbd",
+                  "nfs-server",
+                  "wsdd2",
+                  "avahi-daemon",
+                  "nut-monitor",
+                  "usbmuxd"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "installed": {
+                "type": "boolean"
+              },
+              "load_state": {
+                "type": "string"
+              },
+              "active_state": {
+                "type": "string"
+              },
+              "sub_state": {
+                "type": "string"
+              },
+              "unit_file_state": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

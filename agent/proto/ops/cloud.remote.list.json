@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.remote.list.json",
+  "title": "cloud.remote.list",
+  "description": "The cloud accounts: type, state and session dates, never a token.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remotes"
+      ],
+      "properties": {
+        "remotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "remote",
+              "type",
+              "state"
+            ],
+            "properties": {
+              "remote": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "ready",
+                  "pending_code"
+                ]
+              },
+              "authenticated_at": {
+                "type": "string"
+              },
+              "session_expires_at": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

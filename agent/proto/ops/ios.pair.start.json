@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/ios.pair.start.json",
+  "title": "ios.pair.start",
+  "description": "Ask the device to trust the host: it shows the trust dialog and asks for the passcode, so the answer is pending until the user answers on the device; call ios.pair.status to look again.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid"],
+      "properties": {
+        "udid": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{40}|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16})$"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid", "state"],
+      "properties": {
+        "udid": {"type": "string", "maxLength": 64},
+        "state": {"enum": ["paired", "pending", "denied"]},
+        "message": {"type": "string", "maxLength": 256}
+      }
+    }
+  }
+}

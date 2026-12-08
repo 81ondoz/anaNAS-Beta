@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/fs.recycle.empty.json",
+  "title": "fs.recycle.empty",
+  "description": "Delete everything in the recycle bin of the account.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["account","dataset"],"properties":{"account":{"type":"string","pattern":"^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"},"dataset":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["removed"],"properties":{"removed":{"type":"integer"}}}
+  }
+}

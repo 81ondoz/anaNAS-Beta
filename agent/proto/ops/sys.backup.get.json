@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.backup.get.json",
+  "title": "sys.backup.get",
+  "description": "Binary out: one configuration backup, or the latest.",
+  "x-ananas-stream": false,
+  "x-ananas-binary": "out",
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^ananas-config-[0-9]{8}T[0-9]{6}Z\\.anb$"
+            },
+            {
+              "const": "latest"
+            }
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    }
+  }
+}

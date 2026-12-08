@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.snapshot.list.json",
+  "title": "zfs.snapshot.list",
+  "description": "Snapshots of a dataset, oldest first.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset"
+      ],
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"
+        },
+        "recursive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include snapshots of descendant datasets."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshots"
+      ],
+      "properties": {
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "dataset",
+              "snapshot",
+              "used_bytes",
+              "referenced_bytes",
+              "created",
+              "holds"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "dataset@snapshot"
+              },
+              "dataset": {
+                "type": "string"
+              },
+              "snapshot": {
+                "type": "string"
+              },
+              "used_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "referenced_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "created": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Unix time"
+              },
+              "holds": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

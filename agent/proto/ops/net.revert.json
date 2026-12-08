@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/net.revert.json",
+  "title": "net.revert",
+  "description": "Puts the previous NAS network model back now. reverted is false when nothing waited for confirmation.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reverted"],
+      "properties": {"reverted": {"type": "boolean"}}
+    }
+  }
+}

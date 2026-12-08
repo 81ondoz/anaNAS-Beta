@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.metrics.stream.json",
+  "title": "sys.metrics.stream",
+  "description": "Server-sent stream of host metrics. Each 'sample' event carries one result object; rates are averages over the interval.",
+  "x-ananas-stream": true,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "interval_ms": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 60000,
+          "default": 2000
+        },
+        "count": {
+          "description": "Stop after this many samples; unlimited when omitted.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "interval_ms",
+        "cpu",
+        "load",
+        "memory",
+        "network",
+        "pools"
+      ],
+      "properties": {
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "interval_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "usage_percent",
+            "iowait_percent"
+          ],
+          "properties": {
+            "usage_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "iowait_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "load": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total_bytes",
+            "available_bytes",
+            "swap_total_bytes",
+            "swap_free_bytes",
+            "arc_bytes"
+          ],
+          "properties": {
+            "total_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "available_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "swap_total_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "swap_free_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arc_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "null when ZFS is not loaded"
+            }
+          }
+        },
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "interface",
+              "rx_bytes",
+              "tx_bytes",
+              "rx_bytes_per_sec",
+              "tx_bytes_per_sec"
+            ],
+            "properties": {
+              "interface": {
+                "type": "string"
+              },
+              "rx_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "tx_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rx_bytes_per_sec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tx_bytes_per_sec": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "pools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "read_bytes",
+              "written_bytes",
+              "read_ops",
+              "write_ops",
+              "read_bytes_per_sec",
+              "written_bytes_per_sec",
+              "read_ops_per_sec",
+              "write_ops_per_sec"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+              },
+              "read_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "written_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "read_ops": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "write_ops": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "read_bytes_per_sec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "written_bytes_per_sec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "read_ops_per_sec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "write_ops_per_sec": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "description": "Logical I/O of each NAS pool, summed over its datasets."
+        }
+      }
+    }
+  }
+}

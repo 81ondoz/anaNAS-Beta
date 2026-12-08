@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.dataset.lock.json",
+  "title": "zfs.dataset.lock",
+  "description": "Set or extend the lock date (ananas:lock-until) of a dataset below a NAS root (contract 1.13,). The date in force, set here or inherited, can only be moved later; at most 100 years ahead. Before it zfs.dataset.destroy, zfs.snapshot.rollback, zfs.snapshot.destroy and guard.release of holds answer locked for the dataset and every dataset below it.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["dataset","until"],"properties":{"dataset":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)+$"},"until":{"type":"string","maxLength":40}}},
+    "result": {"type":"object","additionalProperties":false,"required":["dataset","lock_until"],"properties":{"dataset":{"type":"string"},"lock_until":{"type":"string"}}}
+  }
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Stand-in for idevicepair on a test machine: the trust dialog is answered by the test (the file "trusted").
+S=/run/ios-standin
+echo "idevicepair $*" >> "$S/calls.log"
+last=""
+for a; do last="$a"; done
+case "$last" in
+    pair)
+        if [ -f "$S/trusted" ]; then echo "SUCCESS: Paired with device"; exit 0; fi
+        echo "Please accept the trust dialog on the screen of your device."
+        exit 1 ;;
+    validate)
+        if [ -f "$S/trusted" ]; then echo "SUCCESS: Validated pairing with device"; exit 0; fi
+        echo "ERROR: Device is not paired"
+        exit 1 ;;
+esac
+exit 2

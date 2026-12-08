@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/smb.share.prepare.json",
+  "title": "smb.share.prepare",
+  "description": "Give the root of a dataset the owner, mode and ACLs of a share: root:root 0770, rw_group read-write and ro_group read-only, as access and default ACLs. Only the root folder is changed; idempotent.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["dataset","rw_group","ro_group"],"properties":{"dataset":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"rw_group":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"},"ro_group":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"},"directory":{"type":"array","maxItems":64,"description":"Directory users and groups of a domain member given access (contract 1.14): resolved by the agent into the reserved ID range","items":{"type":"object","additionalProperties":false,"required":["kind","name","access"],"properties":{"kind":{"enum":["user","group"]},"name":{"type":"string","pattern":"^[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63}$"},"access":{"enum":["rw","ro"]}}}}}},
+    "result": {"type":"object","additionalProperties":false,"required":["dataset","path","prepared"],"properties":{"dataset":{"type":"string"},"path":{"type":"string"},"prepared":{"type":"boolean"}}}
+  }
+}

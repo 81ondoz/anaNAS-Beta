@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.disk.list.json",
+  "title": "zfs.disk.list",
+  "description": "Whole disks of the host with a stable id, whether ZFS may use them, what is on them and whether zfs.disk.wipe may clear them (since 1.11).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false},
+    "part": {"type":"object","additionalProperties":false,"required":["dev","type","size_bytes","fstype","label","mountpoints"],"properties":{"dev":{"type":"string"},"type":{"type":"string","description":"lsblk type: disk, part, lvm, raid1, crypt and so on."},"size_bytes":{"type":"integer","minimum":0},"fstype":{"type":["string","null"],"description":"Signature found, for example ext4, zfs_member, LVM2_member, swap, ntfs."},"label":{"type":["string","null"],"description":"File system label; for zfs_member the name of the pool."},"mountpoints":{"type":"array","items":{"type":"string"}}}},
+    "result": {"type":"object","additionalProperties":false,"required":["disks"],"properties":{"disks":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","dev","size_bytes","model","serial","free","reason","contents","guests","wipe_blocker"],"properties":{
+      "id":{"type":"string","description":"Name of the link in /dev/disk/by-id."},
+      "dev":{"type":"string"},
+      "size_bytes":{"type":"integer","minimum":0},
+      "model":{"type":["string","null"]},
+      "serial":{"type":["string","null"]},
+      "free":{"type":"boolean"},
+      "reason":{"type":["string","null"],"enum":["partitioned","filesystem","mounted","in_use","guest","system",null],"description":"Why the disk is not free. guest: named by the configuration of a Proxmox guest (a disk passed through); system: holds the running system (since 1.11)."},
+      "contents":{"type":"array","items":{"$ref":"#/$defs/part"},"description":"The disk itself when it carries a signature, then every partition or device on it (since 1.11)."},
+      "guests":{"type":"array","items":{"type":"integer","minimum":1},"description":"IDs of the Proxmox guests whose configuration names this disk (since 1.11)."},
+      "wipe_blocker":{"type":["string","null"],"enum":["mounted","pool","lvm","raid","system","guest",null],"description":"null when zfs.disk.wipe may clear the disk; else why not: mounted (a file system or swap in use), pool (member of an imported ZFS pool), lvm (an LVM physical volume or volume on it), raid (a member of a software RAID or an encrypted device), system (holds the running system), guest (passed to a Proxmox guest) (since 1.11)."}
+    }}}}}
+  }
+}

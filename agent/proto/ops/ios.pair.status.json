@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/ios.pair.status.json",
+  "title": "ios.pair.status",
+  "description": "Whether a device trusts the host now. Read only.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid"],
+      "properties": {
+        "udid": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{40}|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16})$"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid", "paired"],
+      "properties": {
+        "udid": {"type": "string", "maxLength": 64},
+        "paired": {"type": "boolean"}
+      }
+    }
+  }
+}

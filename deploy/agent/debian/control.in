@@ -1,0 +1,17 @@
+Package: ananas-agent
+Version: @VERSION@
+Section: admin
+Priority: optional
+Architecture: amd64
+Maintainer: anaNAS project <noreply@ananas.invalid>
+Installed-Size: @INSTALLED_SIZE@
+Depends: systemd, acl, usbmuxd, libssl3t64, zlib1g, libzstd1
+Recommends: zfsutils-linux
+Suggests: samba, nfs-kernel-server, nut-server, nut-client, smartmontools, hdparm
+Homepage: https://github.com/81ondoz/ananas
+Description: anaNAS host agent
+ Runs a fixed set of validated NAS operations (ZFS, Samba, NFS) on a
+ Proxmox VE or Debian host for the anaNAS backend, over mutual TLS.
+ The agent is a static binary and never starts a shell. It ships the
+ pinned rclone release used by the Cloud app, and libimobiledevice 1.4.0 under
+ /opt/ananas/ios for the iPhone backup.

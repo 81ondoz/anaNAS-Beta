@@ -1,0 +1,20 @@
+# Rotation of the agent audit log: a full disk must not stop the agent, which refuses to answer an
+# operation it cannot audit. copytruncate keeps the file the agent holds open in append mode.
+# The agent sets the append-only attribute on the log when it starts (chattr +a): the truncate needs it off,
+# so it is removed just before the copy and set again right after (the agent keeps appending in between).
+/var/log/ananas/audit.log {
+    weekly
+    maxsize 50M
+    rotate 26
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    prerotate
+        chattr -a /var/log/ananas/audit.log 2>/dev/null || true
+    endscript
+    postrotate
+        chattr +a /var/log/ananas/audit.log 2>/dev/null || true
+    endscript
+}

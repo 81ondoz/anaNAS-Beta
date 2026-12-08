@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# anaNAS backend configuration. Copy to /etc/ananas/api.yaml (mode 0640, owner root, group ananas) and adjust.
+# Unknown keys are errors.
+
+# HTTPS address of the interface.
+listen: "0.0.0.0:443"
+
+# Database, secret key, first-run setup token and self-signed certificate. Mode 0700, owned by the service.
+data_dir: /var/lib/ananas
+
+tls:
+  # Leave both empty to let the service create and renew a self-signed certificate in data_dir/tls.
+  cert_file: ""
+  key_file: ""
+  # Extra DNS names and addresses for the self-signed certificate (the container addresses are included).
+  names: []
+
+# Mutual TLS channel to ananas-agent on the host, over the internal bridge. The certificates come from
+# deploy/gen-certs.sh; the client certificate has common name "ananas-api".
+agent:
+  url: "https://10.255.255.1:8443"
+  ca_file: /etc/ananas/tls/ca.crt
+  cert_file: /etc/ananas/tls/ananas-api.crt
+  key_file: /etc/ananas/tls/ananas-api.key
+
+# Proxmox API of the host, with the token of the least-privilege user made by deploy/setup-pve.sh.
+proxmox:
+  # Use an address listed in the API certificate (normally the LAN address of the host).
+  url: "https://192.168.1.10:8006"
+  node: pve
+  token_id: "ananas@pve!api"
+  token_file: /etc/ananas/pve-token
+  # Verify the API certificate against the cluster CA of the host (/etc/pve/pve-root-ca.pem) ...
+  ca_file: /etc/ananas/tls/pve-root-ca.pem
+  # ... or pin the SHA-256 fingerprint of the certificate instead.
+  fingerprint: ""
+  # The container this service runs in.
+  vmid: 120

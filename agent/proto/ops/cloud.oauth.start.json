@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.oauth.start.json",
+  "title": "cloud.oauth.start",
+  "description": "Start the browser sign-in of a OneDrive or Google Drive account: the address to open (rclone's client, localhost redirect).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "type"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        },
+        "type": {
+          "enum": [
+            "onedrive",
+            "drive"
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "auth_url",
+        "redirect_prefix",
+        "expires_at"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string"
+        },
+        "auth_url": {
+          "type": "string"
+        },
+        "redirect_prefix": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/version.schema.json",
+  "title": "Version",
+  "description": "Result of GET /v1/version. The backend refuses to work with an agent whose contract major version differs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agent_version",
+    "contract_version",
+    "operations"
+  ],
+  "properties": {
+    "agent_version": {
+      "type": "string"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "stream"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "boolean"
+          },
+          "binary": {
+            "enum": ["in", "out"]
+          }
+        }
+      }
+    }
+  }
+}

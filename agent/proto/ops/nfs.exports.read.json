@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/nfs.exports.read.json",
+  "title": "nfs.exports.read",
+  "description": "NFS exports defined in /etc/exports and /etc/exports.d/*.exports. Read-only.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "installed",
+        "exports"
+      ],
+      "properties": {
+        "installed": {
+          "type": "boolean",
+          "description": "false when /etc/exports does not exist"
+        },
+        "exports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "source",
+              "line",
+              "default_options",
+              "clients"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string",
+                "description": "File that defines the export"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "default_options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "clients": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "client",
+                    "options"
+                  ],
+                  "properties": {
+                    "client": {
+                      "type": "string"
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

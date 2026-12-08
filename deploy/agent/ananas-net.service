@@ -1,0 +1,17 @@
+[Unit]
+Description=anaNAS NAS networks (System > Network)
+Documentation=https://github.com/81ondoz/ananas
+# After the Proxmox (ifupdown) networks, before the file services bind to the NAS addresses.
+After=networking.service network-pre.target
+Before=network-online.target smbd.service nfs-server.service avahi-daemon.service wsdd2.service
+Wants=network-pre.target
+ConditionPathExists=/etc/ananas/net/state.json
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# A change still waiting for confirmation is dropped here: its revert timer did not survive the reboot.
+ExecStart=/opt/ananas/bin/ananas-agent net-boot
+
+[Install]
+WantedBy=multi-user.target

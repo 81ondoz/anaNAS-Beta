@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/smb.config.apply.json",
+  "title": "smb.config.apply",
+  "description": "Generate smb.conf from the model, check it with testparm, install it and reload Samba.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shares"
+      ],
+      "properties": {
+        "workgroup": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,14}$"
+        },
+        "shares": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "dataset"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}$"
+              },
+              "dataset": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"
+              },
+              "comment": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9 _.,()-]{0,80}$"
+              },
+              "read_only": {
+                "type": "boolean"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "guest": {
+                "type": "boolean",
+                "description": "Anyone may read without a password"
+              },
+              "guest_group": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,30}$",
+                "description": "The share's read-only host group, required with guest: the guest account becomes a member"
+              },
+              "rw_users": {
+                "type": "array",
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"
+                }
+              },
+              "ro_users": {
+                "type": "array",
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"
+                }
+              },
+              "rw_groups": {
+                "type": "array",
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"
+                }
+              },
+              "ro_groups": {
+                "type": "array",
+                "maxItems": 64,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"
+                }
+              },
+              "recycle": {
+                "type": "boolean"
+              },
+              "previous_versions": {
+                "type": "boolean",
+                "description": "Expose the scheduled snapshots to Windows"
+              },
+              "time_machine": {
+                "type": "boolean"
+              },
+              "time_machine_max_gb": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1048576,
+                "description": "0 means no limit"
+              },
+              "worm_grace_seconds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 315360000,
+                "description": "Write-once share (contract 1.13,): vfs_worm with this grace period; 0 or absent is off, otherwise at least 60; refused with time_machine"
+              },
+              "hosts_allow": {
+                "type": "array",
+                "maxItems": 16,
+                "items": {"type": "string", "maxLength": 18},
+                "description": "IPv4 subnets of the NAS networks the share is limited to; empty admits every network"
+              }
+            }
+          }
+        },
+        "check": {
+          "type": "boolean",
+          "description": "Compare the rendered file with the live one and write nothing (drift detection)"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shares",
+        "reloaded"
+      ],
+      "properties": {
+        "shares": {
+          "type": "integer"
+        },
+        "reloaded": {
+          "type": "boolean"
+        },
+        "changed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

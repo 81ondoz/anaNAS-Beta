@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/users.user.delete.json",
+  "title": "users.user.delete",
+  "description": "Delete a NAS user and its Samba account. Files are kept.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","confirm_name"],"properties":{"name":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"},"confirm_name":{"type":"string","maxLength":64}}},
+    "result": {"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string"}}}
+  }
+}

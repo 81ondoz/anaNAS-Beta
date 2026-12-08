@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.disk.wipe.json",
+  "title": "zfs.disk.wipe",
+  "description": "Clear a whole disk so ZFS may use it: the ZFS labels of every member partition, then every signature and the partition table (wipefs). Refused for a disk that is mounted, in an imported pool, in LVM or software RAID, holding the system or named by a guest (since 1.11,). Destroys whatever was on the disk.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["id","confirm"],"properties":{
+      "id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$","description":"Name of the whole-disk link in /dev/disk/by-id; a -partN link is refused."},
+      "confirm":{"type":"string","minLength":1,"maxLength":200,"description":"The serial number of the disk as zfs.disk.list reports it, or the id when the disk has no serial."}
+    }},
+    "result": {"type":"object","additionalProperties":false,"required":["id","cleared"],"properties":{
+      "id":{"type":"string"},
+      "cleared":{"type":"array","items":{"type":"string"},"description":"Devices whose signatures were erased, partitions first."}
+    }}
+  }
+}

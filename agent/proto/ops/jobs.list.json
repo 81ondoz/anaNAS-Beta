@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/jobs.list.json",
+  "title": "jobs.list",
+  "description": "Agent jobs, newest first; files of jobs finished more than 30 days ago are removed.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":[],"properties":{}},
+    "result": {"type":"object","additionalProperties":false,"required":["jobs"],"properties":{"jobs":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","kind","dataset","account","state","progress","message","created","lines"],"properties":{"id":{"type":"string"},"kind":{"type":"string"},"dataset":{"type":"string"},"account":{"type":"string"},"state":{"enum":["running","succeeded","failed","cancelled","interrupted"]},"progress":{"type":"integer","minimum":0,"maximum":100},"message":{"type":"string"},"error":{"type":"object","required":["code","message"],"properties":{"code":{"type":"string"},"message":{"type":"string"}}},"result":{},"created":{"type":"string"},"lines":{"type":"integer"}}}}}}
+  }
+}

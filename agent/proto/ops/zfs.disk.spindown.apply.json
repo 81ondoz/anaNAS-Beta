@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.disk.spindown.apply.json",
+  "title": "zfs.disk.spindown.apply",
+  "description": "Spindown time of spinning disks: hdparm -S now and a udev rule for every boot (the whole list each time). check compares only.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disks"
+      ],
+      "properties": {
+        "disks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "disk",
+              "minutes"
+            ],
+            "properties": {
+              "disk": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$",
+                "description": "Name under /dev/disk/by-id"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 330
+              }
+            }
+          },
+          "maxItems": 64
+        },
+        "check": {
+          "type": "boolean"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "changed"
+      ],
+      "properties": {
+        "changed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disks": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.pool.replace.json",
+  "title": "zfs.pool.replace",
+  "description": "Replace a leaf vdev of a NAS pool with a free disk.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["pool","device","disk"],"properties":{"pool":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*$"},"device":{"type":"string","maxLength":200,"pattern":"^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$"},"disk":{"type":"string","maxLength":200,"pattern":"^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["pool"],"properties":{"pool":{"type":"string"}}}
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.sensors.json",
+  "title": "sys.sensors",
+  "description": "Temperatures the kernel reports through hwmon (CPU, board, NVMe, SATA with drivetemp).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sensors"
+      ],
+      "properties": {
+        "sensors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chip",
+              "label",
+              "celsius"
+            ],
+            "properties": {
+              "chip": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "celsius": {
+                "type": "number"
+              },
+              "high": {
+                "type": "number"
+              },
+              "critical": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

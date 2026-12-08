@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/net.confirm.json",
+  "title": "net.confirm",
+  "description": "Keeps the change that waits for confirmation: stops the revert timer. confirmed is false when nothing waited.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type": "object", "additionalProperties": false, "required": [], "properties": {}},
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed"],
+      "properties": {"confirmed": {"type": "boolean"}}
+    }
+  }
+}

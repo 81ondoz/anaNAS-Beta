@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.logs.read.json",
+  "title": "sys.logs.read",
+  "description": "The last lines of a NAS service journal, of the kernel, or of the agent audit log (without call parameters).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "audit",
+            "kernel",
+            "ananas-agent",
+            "smbd",
+            "nmbd",
+            "nfs-server",
+            "nut-monitor",
+            "nut-server",
+            "zfs-zed",
+            "wsdd2",
+            "avahi-daemon"
+          ]
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2000
+        },
+        "since": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Unix seconds"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "entries"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "priority",
+              "message"
+            ],
+            "properties": {
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "priority": {
+                "type": "integer"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "audit": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

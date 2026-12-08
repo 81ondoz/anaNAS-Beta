@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.remote.test.json",
+  "title": "cloud.remote.test",
+  "description": "Sign in with the saved credentials as the service user; the used space when the backend knows it.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "ok"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "total_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "used_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "free_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

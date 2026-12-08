@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/users.user.create.json",
+  "title": "users.user.create",
+  "description": "Create a NAS user with the UID chosen by the backend (2000-59999, unused on the host): no login shell, no home, primary group ananas-users.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","uid"],"properties":{"name":{"type":"string","pattern":"^[a-z][a-z0-9_-]{0,30}$"},"uid":{"type":"integer","minimum":2000,"maximum":59999}}},
+    "result": {"type":"object","additionalProperties":false,"required":["name","uid"],"properties":{"name":{"type":"string"},"uid":{"type":"integer","minimum":2000,"maximum":59999}}}
+  }
+}

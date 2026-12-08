@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.pool.attach.json",
+  "title": "zfs.pool.attach",
+  "description": "Attach a free disk to a leaf vdev of a NAS pool (mirror it).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["pool","device","disk"],"properties":{"pool":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*$"},"device":{"type":"string","maxLength":200,"pattern":"^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$"},"disk":{"type":"string","maxLength":200,"pattern":"^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["pool"],"properties":{"pool":{"type":"string"}}}
+  }
+}

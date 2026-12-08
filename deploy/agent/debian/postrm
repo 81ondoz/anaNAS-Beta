@@ -1,0 +1,19 @@
+#!/bin/sh
+set -e
+
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+fi
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    aa=/etc/apparmor.d/local/usr.sbin.dhclient
+    if [ -f "$aa" ]; then
+        sed -i '/anaNAS: the script of the DHCP NAS networks/d; \#^/opt/ananas/bin/ananas-agent Uxr,$#d' "$aa"
+        [ -s "$aa" ] || rm -f "$aa"
+    fi
+fi
+if [ "$1" = "purge" ]; then
+    # Configuration and certificates go; the audit trail in /var/log/ananas is kept on purpose.
+    rm -f /etc/ananas/agent.yaml /etc/ananas/tls/ca.crt /etc/ananas/tls/agent.crt /etc/ananas/tls/agent.key
+    rmdir /etc/ananas/tls /etc/ananas 2>/dev/null || true
+fi
+exit 0

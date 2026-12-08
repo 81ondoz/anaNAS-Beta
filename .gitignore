@@ -1,0 +1,9 @@
+# build
+/bin/
+/dist/
+node_modules/
+*.db
+# segreti
+*.pem
+*.key
+.env

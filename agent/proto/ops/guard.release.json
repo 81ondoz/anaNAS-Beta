@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/guard.release.json",
+  "title": "guard.release",
+  "description": "End an incident of the ransomware guard: the account may be used again and cloud runs resume once no incident is in force; enable_account turns its Samba account back on, release_holds drops the incident's snapshot holds (also on an incident already released). confirm_account repeats the blocked account (empty when the incident has none), as guard.status gives it: on a member a directory account may hold any character but a backslash. Contract 1.12; the wider account 1.15.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["incident","confirm_account"],"properties":{
+      "incident":{"type":"string","pattern":"^g[0-9]{1,9}$"},
+      "confirm_account":{"type":"string","maxLength":300,"pattern":"^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[^\\\\]{1,256})?$"},
+      "enable_account":{"type":"boolean"},
+      "release_holds":{"type":"boolean"}
+    }},
+    "result": {"type":"object","additionalProperties":false,"required":["incident","account_enabled","holds_released"],"properties":{
+      "incident":{"type":"string"},"account_enabled":{"type":"boolean"},"holds_released":{"type":"array","items":{"type":"string"}}
+    }}
+  }
+}

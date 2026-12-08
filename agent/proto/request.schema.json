@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/request.schema.json",
+  "title": "Operation request",
+  "description": "Body of POST /v1/op/<family>.<action>. Every call carries a request ID and the originating user.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "user"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "user": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._@-]{0,63}$"
+    },
+    "params": {
+      "type": "object"
+    }
+  }
+}

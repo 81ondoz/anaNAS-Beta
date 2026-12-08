@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.nut.status.json",
+  "title": "sys.nut.status",
+  "description": "State of the UPS that upsmon watches (upsc), and the NUT mode set by anaNAS.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "reachable",
+        "on_battery",
+        "low_battery"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "off",
+            "standalone",
+            "netclient"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "reachable": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        },
+        "on_battery": {
+          "type": "boolean"
+        },
+        "low_battery": {
+          "type": "boolean"
+        },
+        "battery_charge": {
+          "type": "number"
+        },
+        "battery_runtime_seconds": {
+          "type": "number"
+        },
+        "load_percent": {
+          "type": "number"
+        },
+        "model": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

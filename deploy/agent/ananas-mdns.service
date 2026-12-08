@@ -1,0 +1,45 @@
+[Unit]
+Description=anaNAS NAS name on the local network (mDNS and LLMNR)
+Documentation=https://github.com/81ondoz/ananas
+# The agent writes the configuration when System > Network sets a NAS name and restarts the unit.
+After=ananas-net.service network-online.target avahi-daemon.service
+Wants=network-online.target
+ConditionPathExists=/etc/ananas/net/mdns.json
+
+[Service]
+Type=simple
+ExecStart=/opt/ananas/bin/ananas-agent mdns
+# The configuration is readable by root only; systemd hands it to the dynamic user as a credential.
+LoadCredential=mdns.json:/etc/ananas/net/mdns.json
+Restart=on-failure
+RestartSec=5
+
+# It parses packets from the network: no privilege at all (ports 5353 and 5355 need none).
+DynamicUser=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_NETLINK AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

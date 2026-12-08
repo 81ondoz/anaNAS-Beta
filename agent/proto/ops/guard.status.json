@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/guard.status.json",
+  "title": "guard.status",
+  "description": "The ransomware guard: whether it is on, its rules, every incident, whether cloud runs are paused, the canaries, the audit source (how it is read since contract 1.16,) and the write-once sweep (contract 1.13,).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"properties":{}},
+    "result": {"type":"object","additionalProperties":false,"required":["enabled","rules","incidents","cloud_paused","canaries","audit","worm"],"properties":{
+      "enabled":{"type":"boolean"},
+      "rules":{"$ref":"#/$defs/rules"},
+      "incidents":{"type":"array","items":{"$ref":"#/$defs/incident"}},
+      "cloud_paused":{"type":"boolean"},
+      "canaries":{"type":"array","items":{"$ref":"#/$defs/canary"}},
+      "audit":{"type":"object","additionalProperties":false,"properties":{"mode":{"enum":["off","follow","poll"]},"last_line":{"type":"string"},"error":{"type":"string"},"follower_error":{"type":"string"}}},
+      "worm":{"type":"object","additionalProperties":false,"required":["locked","errors"],"properties":{"last_sweep":{"type":"string"},"locked":{"type":"integer","minimum":0},"errors":{"type":"array","items":{"type":"string"}}}}
+    }},
+    "rules": {"type":"object","additionalProperties":false,"required":["enabled","shares"],"properties":{
+      "enabled":{"type":"boolean"},
+      "rate_files":{"type":"integer","minimum":0,"maximum":100000},
+      "rate_seconds":{"type":"integer","minimum":0,"maximum":3600},
+      "delete_files":{"type":"integer","minimum":0,"maximum":1000000},
+      "extension_files":{"type":"integer","minimum":0,"maximum":1000},
+      "extensions":{"type":"array","maxItems":200,"items":{"type":"string","pattern":"^\\.[A-Za-z0-9_!.-]{1,24}$"}},
+      "canaries":{"type":"boolean"},
+      "exclusions":{"type":"object","additionalProperties":false,"properties":{
+        "accounts":{"type":"array","maxItems":100,"items":{"type":"string","pattern":"^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"}},
+        "addresses":{"type":"array","maxItems":100,"items":{"type":"string","maxLength":43}},
+        "shares":{"type":"array","maxItems":500,"items":{"type":"string","maxLength":80}}
+      }},
+      "worm":{"type":"array","maxItems":200,"items":{"type":"object","additionalProperties":false,"required":["dataset","folder","grace_seconds"],"properties":{
+        "dataset":{"type":"string","maxLength":255},"folder":{"type":"string","maxLength":1024},"grace_seconds":{"type":"integer","minimum":60,"maximum":315360000},"path":{"type":"string"}
+      }}},
+      "shares":{"type":"array","maxItems":500,"items":{"type":"object","additionalProperties":false,"required":["name","dataset"],"properties":{
+        "name":{"type":"string","maxLength":80},"dataset":{"type":"string","maxLength":255},"path":{"type":"string"}
+      }}}
+    }},
+    "canary": {"type":"object","additionalProperties":false,"required":["share","ok","bad"],"properties":{"share":{"type":"string"},"ok":{"type":"boolean"},"bad":{"type":"array","items":{"type":"string"}}}},
+    "incident": {"type":"object","additionalProperties":false,"required":["id","opened","account","address","share","reason","detail","first_suspicious","files","holds","smb_was_enabled","errors","active"],"properties":{
+      "id":{"type":"string"},"opened":{"type":"string"},"account":{"type":"string"},"address":{"type":"string"},"share":{"type":"string"},
+      "reason":{"enum":["canary","rate","deletes","extension","canary_changed"]},"detail":{"type":"string"},
+      "first_suspicious":{"type":"string"},"files":{"type":"array","items":{"type":"string"}},
+      "holds":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["snapshot","fresh"],"properties":{"snapshot":{"type":"string"},"fresh":{"type":"boolean"}}}},
+      "smb_was_enabled":{"type":"boolean"},"errors":{"type":"array","items":{"type":"string"}},
+      "active":{"type":"boolean"},"released":{"type":"string"},
+      "names":{"type":"array","items":{"type":"string"}},"read_only":{"type":"array","items":{"type":"string"}},"read_only_local":{"type":"array","items":{"type":"string"}}
+    }}
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/ios.restore.start.json",
+  "title": "ios.restore.start",
+  "description": "Job: restore one version of a device's backup to the device over USB, as the service user (contract 1.10). The version is a snapshot ananas-ios-YYYYMMDDTHHMMSSZ of the device's dataset <pool>/backup/ios/<udid>; the agent clones it to <dataset>/restore (writable: idevicebackup2 does what the device asks, writes included), gives it to the service user and runs idevicebackup2 restore on it. The caller destroys the clone with zfs.dataset.destroy when the job has ended; a leftover clone is replaced by the next restore. Options follow the 1.4.0 tool: system (restore system files), settings (restore the device's settings, else they are kept), remove (remove items that are not restored), skip_apps (do not reinstall the apps), reboot (default true). password is the password of an encrypted backup, 1 to 255 printable ASCII characters: it reaches the tool on standard input only, through a FIFO that systemd opens for the job and that is removed before this reply; it is never audited, on a command line, in an environment or in a file. A failed job carries a result with reason find_my, password, locked or empty.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["udid", "dataset", "version"],
+      "properties": {
+        "udid": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{40}|[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16})$"
+        },
+        "dataset": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*(/[A-Za-z0-9_.:-]+)+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^ananas-ios-[0-9]{8}T[0-9]{6}Z$"
+        },
+        "system": {"type": "boolean"},
+        "settings": {"type": "boolean"},
+        "remove": {"type": "boolean"},
+        "skip_apps": {"type": "boolean"},
+        "reboot": {"type": "boolean"},
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\x20-\\x7e]+$",
+          "x-ananas-secret": true
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["job_id", "state", "clone"],
+      "properties": {
+        "job_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+        "state": {"type": "string"},
+        "clone": {"type": "string", "maxLength": 210}
+      }
+    }
+  }
+}

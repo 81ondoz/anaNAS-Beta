@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.backup.upload.json",
+  "title": "cloud.backup.upload",
+  "description": "Job: copy a host configuration backup to the recovery folder of each account, as the service user.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "remotes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^ananas-config-[0-9]{8}T[0-9]{6}Z\\.anb$"
+        },
+        "remotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,30}$"
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_id",
+        "state"
+      ],
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "state": {
+          "type": "string"
+        },
+        "snapshot": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

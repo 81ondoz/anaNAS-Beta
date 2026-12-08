@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.pool.scrub.start.json",
+  "title": "zfs.pool.scrub.start",
+  "description": "Start a scrub of a NAS pool.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["pool"],"properties":{"pool":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*$"}}},
+    "result": {"type":"object","additionalProperties":false,"required":["pool"],"properties":{"pool":{"type":"string"}}}
+  }
+}

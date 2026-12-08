@@ -1,0 +1,6 @@
+dist/*
+!dist/.gitkeep
+e2e/results/
+e2e/results-deployed/
+e2e/results-pro/
+test-results/

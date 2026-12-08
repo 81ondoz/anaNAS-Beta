@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.task.run.json",
+  "title": "cloud.task.run",
+  "description": "Job: run a task as its account, after an ananas-presync snapshot (not for a dry run). resync only for a two-way task, asked by the user.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task"
+      ],
+      "properties": {
+        "task": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "resync": {
+          "type": "boolean"
+        },
+        "resync_mode": {
+          "enum": [
+            "path1",
+            "path2",
+            "newer"
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_id",
+        "state"
+      ],
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{24}$"
+        },
+        "state": {
+          "type": "string"
+        },
+        "snapshot": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

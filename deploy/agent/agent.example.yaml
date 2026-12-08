@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# anaNAS agent configuration. Copy to /etc/ananas/agent.yaml (mode 0640, owner root) and adjust.
+# Unknown keys are errors. Check the result with: ananas-agent selftest
+
+# Address and port the agent listens on. It must be one specific address, normally the host side of the
+# internal bridge that connects the anaNAS LXC; listening on every interface is refused.
+listen: "10.255.255.1:8443"
+
+# Network device of the internal bridge. The listener is bound to it (SO_BINDTODEVICE), so the address above does
+# not answer through any other interface, even to a LAN host that adds a route. Leave it out only on a test
+# system without a bridge.
+bind_device: vmbr1
+
+tls:
+  # Local CA, server certificate and key, as produced by deploy/gen-certs.sh.
+  ca_file: /etc/ananas/tls/ca.crt
+  cert_file: /etc/ananas/tls/agent.crt
+  key_file: /etc/ananas/tls/agent.key
+  # Common names of the client certificates allowed to call the agent.
+  allowed_clients:
+    - ananas-api
+
+# ZFS pools managed as NAS storage. The agent refuses every pool and dataset outside this list.
+nas_pools:
+  - tank
+
+# Append-only audit trail: one JSON line per request, accepted or rejected.
+audit_log: /var/log/ananas/audit.log
+
+# Development only: lets a WebDAV cloud account name this host itself (loopback, link-local or one of its own
+# addresses), for a stand-in served on 127.0.0.1. Off by default; selftest warns when it is on.
+# dev_allow_local_webdav: true

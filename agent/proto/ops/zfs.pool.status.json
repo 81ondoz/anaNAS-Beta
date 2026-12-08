@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.pool.status.json",
+  "title": "zfs.pool.status",
+  "description": "Health, capacity, last scan and vdev tree of the NAS pools.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "description": "A pool declared as NAS; all of them when omitted."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pools"
+      ],
+      "properties": {
+        "pools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "state",
+              "size_bytes",
+              "allocated_bytes",
+              "free_bytes",
+              "fragmentation_percent",
+              "capacity_percent",
+              "error_count",
+              "redundant",
+              "status",
+              "action",
+              "scan",
+              "vdevs"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+              },
+              "state": {
+                "type": "string",
+                "description": "ONLINE, DEGRADED, FAULTED, OFFLINE, UNAVAIL, REMOVED or SUSPENDED"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "allocated_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "free_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fragmentation_percent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "capacity_percent": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "error_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "redundant": {
+                "type": "boolean",
+                "description": "false when a data vdev is a single disk"
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scan": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "function",
+                  "state",
+                  "start_time",
+                  "end_time",
+                  "errors",
+                  "examined_bytes",
+                  "to_examine_bytes"
+                ],
+                "properties": {
+                  "function": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "start_time": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "description": "Unix time"
+                  },
+                  "end_time": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "description": "Unix time"
+                  },
+                  "errors": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "examined_bytes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "to_examine_bytes": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "description": "Last scrub or resilver; null when none was ever run"
+              },
+              "vdevs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/vdev"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "vdev": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "state",
+        "class",
+        "path",
+        "read_errors",
+        "write_errors",
+        "checksum_errors",
+        "children"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "description": "mirror, raidz, disk, file, spare, log, ..."
+        },
+        "state": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "read_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "write_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checksum_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vdev"
+          }
+        }
+      }
+    }
+  }
+}

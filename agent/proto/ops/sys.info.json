@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.info.json",
+  "title": "sys.info",
+  "description": "Static facts about the host and the agent.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hostname",
+        "kernel",
+        "os",
+        "uptime_seconds",
+        "cpu",
+        "memory_total_bytes",
+        "zfs_version",
+        "pve_version",
+        "agent_version",
+        "contract_version",
+        "nas_pools",
+        "nas_roots",
+        "system"
+      ],
+      "properties": {
+        "hostname": {
+          "type": "string"
+        },
+        "kernel": {
+          "type": "string"
+        },
+        "os": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "uptime_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model",
+            "logical_cpus"
+          ],
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "logical_cpus": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "memory_total_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "zfs_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "null when the ZFS module is not loaded"
+        },
+        "pve_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "null when the host is not Proxmox VE"
+        },
+        "agent_version": {
+          "type": "string"
+        },
+        "contract_version": {
+          "type": "string"
+        },
+        "nas_pools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+          }
+        },
+        "nas_roots": {
+          "type": "array",
+          "description": "The datasets the agent may work in (since 1.11,): a whole pool, or a dataset such as rpool/nas on a host with Proxmox installed on ZFS. nas_pools lists their pools.",
+          "items": {
+            "type": "string",
+            "maxLength": 255
+          }
+        },
+        "system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["root_fs", "root_dataset"],
+          "description": "Where the running system lives (since 1.11).",
+          "properties": {
+            "root_fs": {"type": "string", "enum": ["zfs", "lvm", "other"]},
+            "root_dataset": {"type": ["string", "null"], "description": "The ZFS dataset mounted on / when root_fs is zfs, for example rpool/ROOT/pve-1."}
+          }
+        }
+      }
+    }
+  }
+}

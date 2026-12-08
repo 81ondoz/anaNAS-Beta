@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.dataset.destroy.json",
+  "title": "zfs.dataset.destroy",
+  "description": "Destroy a dataset. confirm_name must equal name exactly; a pool root is refused.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","confirm_name"],"properties":{"name":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"confirm_name":{"type":"string","maxLength":356},"recursive":{"type":"boolean","default":false}}},
+    "result": {"type":"object","additionalProperties":false,"required":["dataset"],"properties":{"dataset":{"type":"string"}}}
+  }
+}

@@ -1,0 +1,52 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    install -d -m 0750 -o root -g root /etc/ananas
+    install -d -m 0700 -o root -g root /etc/ananas/tls
+    install -d -m 0750 -o root -g root /var/log/ananas
+    # Agent jobs: specifications and logs, root only.
+    install -d -m 0700 -o root -g root /var/lib/ananas /var/lib/ananas/jobs /var/log/ananas/jobs
+    # Cloud sync: the service user of the jobs that own no data; remotes root only.
+    if ! getent passwd ananas-svc >/dev/null; then
+        useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin ananas-svc
+    fi
+    # Guest shares: Samba's guest account; it reads a guest share through the share's read-only group,
+    # which smb.config.apply gives it, so the file system decides its access as for everybody else.
+    if ! getent passwd ananas-guest >/dev/null; then
+        useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin --user-group ananas-guest
+    fi
+    install -d -m 0700 -o root -g root /etc/ananas/rclone
+    # The run directories below are private to their account; the parents are only traversable.
+    chmod 0711 /var/lib/ananas
+    install -d -m 0711 -o root -g root /var/lib/ananas/rclone
+    install -d -m 0750 -o root -g ananas-svc /var/lib/ananas/backup
+
+    # DHCP NAS networks (agent/ops/net): dhclient runs the agent as its script. Debian's AppArmor profile of
+    # dhclient lets a script run only from its own paths; its local include takes this one line more.
+    aa=/etc/apparmor.d/local/usr.sbin.dhclient
+    if [ -f /etc/apparmor.d/usr.sbin.dhclient ] && ! grep -qs "ananas-agent" "$aa"; then
+        printf '%s\n' "# anaNAS: the script of the DHCP NAS networks (ananas-dhcp-hook)" "/opt/ananas/bin/ananas-agent Uxr," >> "$aa"
+        if command -v apparmor_parser >/dev/null && [ -d /sys/kernel/security/apparmor ]; then
+            apparmor_parser -r /etc/apparmor.d/usr.sbin.dhclient || true
+        fi
+    fi
+
+    if [ -d /run/systemd/system ]; then
+        systemctl daemon-reload
+        systemctl enable ananas-agent.service >/dev/null
+        # The NAS networks come back at boot; the unit does nothing until System > Network saves a model.
+        systemctl enable ananas-net.service >/dev/null
+        # The NAS name on the local network: starts once the agent writes its configuration.
+        systemctl enable ananas-mdns.service >/dev/null
+        systemctl try-restart ananas-mdns.service || true
+        if [ -f /etc/ananas/agent.yaml ]; then
+            systemctl restart ananas-agent.service || true
+        else
+            echo "ananas-agent: not started. Create /etc/ananas/agent.yaml (example in"
+            echo "  /usr/share/doc/ananas-agent/agent.example.yaml), install the certificates in"
+            echo "  /etc/ananas/tls/, run 'ananas-agent selftest', then 'systemctl start ananas-agent'."
+        fi
+    fi
+fi
+exit 0

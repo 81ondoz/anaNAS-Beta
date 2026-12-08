@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/sys.nut.apply.json",
+  "title": "sys.nut.apply",
+  "description": "Render the NUT configuration (/etc/nut) and start what the mode needs: upsmon on the host shuts it down on a low battery. check compares only.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "off",
+            "standalone",
+            "netclient"
+          ]
+        },
+        "driver": {
+          "enum": [
+            "usbhid-ups",
+            "nutdrv_qx",
+            "blazer_usb",
+            "dummy-ups"
+          ]
+        },
+        "low_battery": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 90
+        },
+        "host": {
+          "type": "string",
+          "maxLength": 253
+        },
+        "ups": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$"
+        },
+        "user": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$"
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "x-ananas-secret": true
+        },
+        "check": {
+          "type": "boolean"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "changed",
+        "applied"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "changed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "applied": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,213 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/*
+ * anaNAS design tokens. Every colour, radius, shadow and duration used by the interface is defined here and
+ * nowhere else; components refer to them through the Tailwind utilities declared in ../index.css.
+ *
+ * Two layers. The base (`data-theme`: light or dark) holds what is fixed per mode: status colours, chart series,
+ * shadows. The palette (`data-palette`: one of the seven themes) holds the surfaces, lines, text and accent; the
+ * shades in between are mixed from them, so a theme is ten colours. Both attributes sit on <html>, or on any
+ * element that previews a theme (the kit). Contrast of every theme is checked by e2e/themes.spec.ts.
+ *
+ * Status colours have one meaning everywhere: ok = healthy, warn = warning, crit = critical,
+ * info = in progress, idle = unknown or not applicable. They are never a chart series.
+ */
+
+/* ---- Base: light ---- */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --overlay: oklch(0.2 0.02 265 / 0.38);
+
+  /* Status */
+  --ok: oklch(0.6 0.145 155);
+  --ok-text: oklch(0.42 0.11 155);
+  --ok-soft: oklch(0.955 0.04 155);
+  --warn: oklch(0.76 0.15 75);
+  --warn-soft: oklch(0.962 0.05 88);
+  --crit: oklch(0.6 0.21 25);
+  --crit-solid: oklch(0.52 0.2 25); /* fill under white text: 4.5:1 or better */
+  --crit-text: oklch(0.48 0.19 25);
+  --crit-soft: oklch(0.957 0.028 22);
+  --info: oklch(0.62 0.15 240);
+  --info-text: oklch(0.45 0.13 245);
+  --info-soft: oklch(0.955 0.028 240);
+  --idle: oklch(0.7 0.012 265);
+  --idle-soft: oklch(0.948 0.005 265);
+
+  /* Chart series, in order of use: fixed per mode, the same in every theme */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: oklch(0.6 0.15 155);
+  --chart-4: oklch(0.58 0.19 330);
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px oklch(0.2 0.03 265 / 0.06);
+  --shadow-sm: 0 1px 2px oklch(0.2 0.03 265 / 0.05), 0 10px 28px oklch(0.2 0.03 265 / 0.07);
+  --shadow-md: 0 2px 4px oklch(0.2 0.03 265 / 0.05), 0 8px 24px oklch(0.2 0.03 265 / 0.1);
+  --shadow-lg: 0 4px 10px oklch(0.2 0.03 265 / 0.07), 0 24px 60px oklch(0.2 0.03 265 / 0.2);
+}
+
+/* ---- Base: dark ---- */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --overlay: oklch(0.08 0.01 265 / 0.62);
+
+  --ok: oklch(0.72 0.16 155);
+  --ok-text: oklch(0.82 0.14 155);
+  --ok-soft: oklch(0.72 0.16 155 / 0.15);
+  --warn: oklch(0.8 0.15 80);
+  --warn-soft: oklch(0.8 0.15 80 / 0.15);
+  --crit: oklch(0.66 0.2 25);
+  --crit-solid: oklch(0.52 0.2 25);
+  --crit-text: oklch(0.82 0.12 22);
+  --crit-soft: oklch(0.66 0.2 25 / 0.17);
+  --info: oklch(0.7 0.14 240);
+  --info-text: oklch(0.84 0.09 240);
+  --info-soft: oklch(0.7 0.14 240 / 0.16);
+  --idle: oklch(0.55 0.012 265);
+  --idle-soft: oklch(1 0 0 / 0.07);
+
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: oklch(0.74 0.15 155);
+  --chart-4: oklch(0.72 0.16 330);
+
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px oklch(0 0 0 / 0.28);
+  --shadow-md: 0 2px 4px oklch(0 0 0 / 0.3), 0 8px 24px oklch(0 0 0 / 0.4);
+  --shadow-lg: 0 4px 10px oklch(0 0 0 / 0.35), 0 24px 60px oklch(0 0 0 / 0.55);
+}
+
+/* ---- The seven palettes: bg page, surface cards and bars, border lines, fg text, muted secondary text,
+   accent and accent-fg (text on it), selected (selected row, tab or pill), warn-text (warning text and marks) ---- */
+
+:root,
+[data-palette="ana-dark"] {
+  --bg: #0e1412;
+  --surface: #18211e;
+  --border: #2b3833;
+  --fg: #ecf1ee;
+  --muted: #a3b0aa;
+  --accent: #5fd0b3;
+  --accent-fg: #0c1a16;
+  --selected: #1f332d;
+  --warn-text: #f0b455;
+}
+
+[data-palette="ana-light"] {
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --border: #dee1db;
+  --fg: #17211e;
+  --muted: #55615c;
+  --accent: #0b6b58;
+  --accent-fg: #ffffff;
+  --selected: #e2efea;
+  --warn-text: #8a5300;
+}
+
+[data-palette="sol-dark"] {
+  --bg: #002b36;
+  --surface: #073642;
+  --border: #124652;
+  --fg: #eee8d5;
+  --muted: #93a1a1;
+  --accent: #2aa198;
+  --accent-fg: #002b36;
+  --selected: #093a45;
+  --warn-text: #d9a400;
+}
+
+[data-palette="sol-light"] {
+  --bg: #eee8d5;
+  --surface: #fdf6e3;
+  --border: #dcd5c0;
+  --fg: #073642;
+  --muted: #4c6269;
+  --accent: #1f7a99;
+  --accent-fg: #fdf6e3;
+  --selected: #e6eedf;
+  --warn-text: #8f6b00;
+}
+
+[data-palette="dracula"] {
+  --bg: #21222c;
+  --surface: #282a36;
+  --border: #44475a;
+  --fg: #f8f8f2;
+  --muted: #b4b9d6;
+  --accent: #bd93f9;
+  --accent-fg: #21222c;
+  --selected: #3a3d52;
+  --warn-text: #f1fa8c;
+}
+
+[data-palette="nord"] {
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --border: #4c566a;
+  --fg: #eceff4;
+  --muted: #c5ccda;
+  --accent: #88c0d0;
+  --accent-fg: #2e3440;
+  --selected: #48526a;
+  --warn-text: #ebcb8b;
+}
+
+[data-palette="gruvbox"] {
+  --bg: #1d2021;
+  --surface: #282828;
+  --border: #504945;
+  --fg: #ebdbb2;
+  --muted: #bdae93;
+  --accent: #8ec07c;
+  --accent-fg: #1d2021;
+  --selected: #3c3836;
+  --warn-text: #fabd2f;
+}
+
+/* The shades every palette derives from its ten colours. Declared with the palette, so a preview inside the page
+   mixes its own colours, not the ones of the page. */
+:root,
+[data-palette] {
+  --sunken: color-mix(in oklab, var(--bg) 55%, var(--surface));
+  --raised: var(--surface);
+  --hover: color-mix(in oklab, var(--fg) 7%, transparent);
+  --pressed: color-mix(in oklab, var(--fg) 12%, transparent);
+  --glass: color-mix(in oklab, var(--surface) 82%, transparent);
+  --border-strong: color-mix(in oklab, var(--border) 65%, var(--muted));
+  --subtle: var(--muted);
+  --accent-hover: color-mix(in oklab, var(--accent) 85%, var(--fg));
+  --accent-text: var(--accent);
+  --accent-soft: var(--selected);
+  --ring: var(--accent);
+  --idle-text: var(--muted);
+  --chart-grid: color-mix(in oklab, var(--fg) 9%, transparent);
+  /* Behind the sign-in and the first load: the page colour with a glow of the accent */
+  --backdrop:
+    radial-gradient(90% 70% at 15% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(70% 60% at 100% 100%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%), var(--bg);
+}
+
+:root {
+  /* Shape */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+
+  /* Type: Inter for the interface and for titles and large figures; JetBrains Mono for paths, commands, logs */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Motion: 150 ms for small state changes, 200 ms for panels and overlays */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

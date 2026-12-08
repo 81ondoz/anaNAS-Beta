@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.pool.create.json",
+  "title": "zfs.pool.create",
+  "description": "Create a NAS pool on whole free disks. Never forces; a disk with data is refused.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name","layout","disks"],"properties":{"name":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*$"},"layout":{"enum":["single","mirror","raidz1","raidz2","raidz3"]},"disks":{"type":"array","minItems":1,"maxItems":16,"uniqueItems":true,"items":{"type":"string","maxLength":200,"pattern":"^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$"}}}},
+    "result": {"type":"object","additionalProperties":false,"required":["pool"],"properties":{"pool":{"type":"string"}}}
+  }
+}

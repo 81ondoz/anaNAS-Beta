@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Hosted CI: the checks of deploy/check.sh that need no Proxmox host or test VM, on every push and pull
+# request. The agent tests that need root and an installed package, and the cloud end to end, stay in check.sh.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          check-latest: true
+      - name: vet and format
+        run: |
+          go vet ./...
+          u="$(gofmt -l agent server)"
+          if [ -n "$u" ]; then echo "not formatted: $u"; exit 1; fi
+      - name: tests (race)
+        run: go test -race -count=1 ./...
+      - name: public build without pro/ or promax/
+        run: |
+          if go list -deps ./agent/cmd/... ./server/cmd/... | grep -E '^github.com/81ondoz/ananas/(pro|promax)(/|$)'; then
+            echo "Base imports pro/ or promax/"; exit 1
+          fi
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: npm audit
+        run: npm audit --omit=dev --audit-level=moderate
+
+  licences:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd web && npm ci
+      - name: licence gate and THIRD_PARTY_NOTICES
+        run: bash deploy/licenses.sh --check
+      - name: SPDX headers
+        run: bash deploy/spdx.sh --check
+
+  e2e:
+    runs-on: ubuntu-24.04
+    needs: [go, web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cd web && npm ci && npx playwright install --with-deps chromium
+      - name: end-to-end tests with accessibility checks
+        run: cd web && npm run e2e

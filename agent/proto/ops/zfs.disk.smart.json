@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.disk.smart.json",
+  "title": "zfs.disk.smart",
+  "description": "SMART health, the counters the rules need and the self-test state of one listed disk (smartctl).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disk"
+      ],
+      "properties": {
+        "disk": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:+-]{0,199}$",
+          "description": "Name under /dev/disk/by-id"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disk",
+        "passed",
+        "self_test"
+      ],
+      "properties": {
+        "disk": {
+          "type": "string"
+        },
+        "passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "temperature_c": {
+          "type": "integer"
+        },
+        "power_on_hours": {
+          "type": "integer"
+        },
+        "reallocated_sectors": {
+          "type": "integer"
+        },
+        "pending_sectors": {
+          "type": "integer"
+        },
+        "uncorrectable_sectors": {
+          "type": "integer"
+        },
+        "crc_errors": {
+          "type": "integer"
+        },
+        "media_errors": {
+          "type": "integer"
+        },
+        "percentage_used": {
+          "type": "integer"
+        },
+        "available_spare": {
+          "type": "integer"
+        },
+        "critical_warning": {
+          "type": "integer"
+        },
+        "self_test": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "running"
+          ],
+          "properties": {
+            "running": {
+              "type": "boolean"
+            },
+            "remaining_percent": {
+              "type": "integer"
+            },
+            "last_type": {
+              "type": "string"
+            },
+            "last_status": {
+              "type": "string"
+            },
+            "last_passed": {
+              "type": "boolean"
+            },
+            "last_lifetime_hours": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

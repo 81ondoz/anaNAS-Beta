@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/smb.session.kill.json",
+  "title": "smb.session.kill",
+  "description": "Close an SMB session by the process serving it. The process must be one listed by smb.sessions.list.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["pid"],"properties":{"pid":{"type":"integer","minimum":2,"maximum":4194304}}},
+    "result": {"type":"object","additionalProperties":false,"required":["pid"],"properties":{"pid":{"type":"integer"}}}
+  }
+}

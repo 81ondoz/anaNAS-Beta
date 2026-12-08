@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/guard.events.json",
+  "title": "guard.events",
+  "description": "The events of the ransomware guard after a sequence number (the newest 1000 are kept on the host; contract 1.12). With wait_seconds and no event to give, the answer waits until one is added or the time is over, and an answer without an event is not written to the audit log (contract 1.16,).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"properties":{"after":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":0,"maximum":1000},"wait_seconds":{"type":"integer","minimum":0,"maximum":55}}},
+    "result": {"type":"object","additionalProperties":false,"required":["events","last_seq"],"properties":{
+      "events":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["seq","time","type","detail"],"properties":{
+        "seq":{"type":"integer"},"time":{"type":"string"},
+        "type":{"enum":["detected","account_disabled","sessions_ended","snapshot_held","cloud_paused","released","holds_released"]},
+        "incident":{"type":"string"},"account":{"type":"string"},"address":{"type":"string"},"share":{"type":"string"},"detail":{"type":"string"}
+      }}},
+      "last_seq":{"type":"integer"}
+    }}
+  }
+}

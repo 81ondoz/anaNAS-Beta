@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/zfs.dataset.create.json",
+  "title": "zfs.dataset.create",
+  "description": "Create a file system in a NAS pool, with optional properties. Never creates parents.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["name"],"properties":{"name":{"type":"string","maxLength":255,"pattern":"^[A-Za-z][A-Za-z0-9_.:-]*(/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$"},"properties":{"type":"object","additionalProperties":false,"properties":{"compression":{"enum":["lz4","zstd","off","inherit"]},"recordsize":{"enum":["4K","8K","16K","32K","64K","128K","256K","512K","1M","inherit"]},"atime":{"enum":["on","off","inherit"]},"quota_bytes":{"type":"integer","minimum":0,"description":"0 means none"},"refquota_bytes":{"type":"integer","minimum":0,"description":"0 means none"},"reservation_bytes":{"type":"integer","minimum":0,"description":"0 means none"}}}}},
+    "result": {"type":"object","additionalProperties":false,"required":["dataset"],"properties":{"dataset":{"type":"string"}}}
+  }
+}

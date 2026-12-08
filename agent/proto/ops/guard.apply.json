@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/guard.apply.json",
+  "title": "guard.apply",
+  "description": "Since 1.13 also the write-once rules (worm: a dataset, a folder relative to it or empty for all of it, a grace period). Replace the rules of the ransomware guard and the shares it watches; places the missing canaries (contract 1.12,). A zero threshold takes the default (40 files renamed or rewritten, 500 deleted, 3 with a ransomware name, within 60 s).",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {"type":"object","additionalProperties":false,"required":["enabled","shares"],"properties":{
+      "enabled":{"type":"boolean"},
+      "rate_files":{"type":"integer","minimum":0,"maximum":100000},
+      "rate_seconds":{"type":"integer","minimum":0,"maximum":3600},
+      "delete_files":{"type":"integer","minimum":0,"maximum":1000000},
+      "extension_files":{"type":"integer","minimum":0,"maximum":1000},
+      "extensions":{"type":"array","maxItems":200,"items":{"type":"string","pattern":"^\\.[A-Za-z0-9_!.-]{1,24}$"}},
+      "canaries":{"type":"boolean"},
+      "exclusions":{"type":"object","additionalProperties":false,"properties":{
+        "accounts":{"type":"array","maxItems":100,"items":{"type":"string","pattern":"^(?:[a-z][a-z0-9_-]{0,30}|[A-Z][A-Z0-9-]{0,14}\\\\[A-Za-z0-9](?:[A-Za-z0-9._-]| [A-Za-z0-9._-]){0,63})$"}},
+        "addresses":{"type":"array","maxItems":100,"items":{"type":"string","maxLength":43}},
+        "shares":{"type":"array","maxItems":500,"items":{"type":"string","maxLength":80}}
+      }},
+      "worm":{"type":"array","maxItems":200,"items":{"type":"object","additionalProperties":false,"required":["dataset","folder","grace_seconds"],"properties":{
+        "dataset":{"type":"string","maxLength":255},"folder":{"type":"string","maxLength":1024},"grace_seconds":{"type":"integer","minimum":60,"maximum":315360000},"path":{"type":"string"}
+      }}},
+      "shares":{"type":"array","maxItems":500,"items":{"type":"object","additionalProperties":false,"required":["name","dataset"],"properties":{
+        "name":{"type":"string","maxLength":80},"dataset":{"type":"string","maxLength":255},"path":{"type":"string"}
+      }}}
+    }},
+    "canary": {"type":"object","additionalProperties":false,"required":["share","ok","bad"],"properties":{"share":{"type":"string"},"ok":{"type":"boolean"},"bad":{"type":"array","items":{"type":"string"}}}},
+    "result": {"type":"object","additionalProperties":false,"required":["enabled","shares","canaries"],"properties":{
+      "enabled":{"type":"boolean"},"shares":{"type":"integer"},"canaries":{"type":"array","items":{"$ref":"#/$defs/canary"}}
+    }}
+  }
+}

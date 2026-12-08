@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ananas.invalid/proto/ops/cloud.remote.verify.json",
+  "title": "cloud.remote.verify",
+  "description": "Answer the question of a pending iCloud sign-in: the 2FA code, sms, or the number of a phone. Never audited.",
+  "x-ananas-stream": false,
+  "$defs": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "code"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,30}$"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 16,
+          "x-ananas-secret": true
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "type",
+        "state"
+      ],
+      "properties": {
+        "remote": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "ready",
+            "pending_code"
+          ]
+        },
+        "authenticated_at": {
+          "type": "string"
+        },
+        "session_expires_at": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
