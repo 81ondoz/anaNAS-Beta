@@ -83,7 +83,8 @@
 }
 
 /* ---- The seven palettes: bg page, surface cards and bars, border lines, fg text, muted secondary text,
-   accent and accent-fg (text on it), selected (selected row, tab or pill), warn-text (warning text and marks) ---- */
+   accent, accent-text (the accent as text: AA on a surface and on a selected row), accent-fg (text on the
+   accent), selected (selected row, tab or pill), warn-text (warning text and marks) ---- */
 
 :root,
 [data-palette="ana-dark"] {
@@ -93,6 +94,7 @@
   --fg: #ecf1ee;
   --muted: #a3b0aa;
   --accent: #5fd0b3;
+  --accent-text: #5fd0b3;
   --accent-fg: #0c1a16;
   --selected: #1f332d;
   --warn-text: #f0b455;
@@ -105,6 +107,7 @@
   --fg: #17211e;
   --muted: #55615c;
   --accent: #0b6b58;
+  --accent-text: #0b6b58;
   --accent-fg: #ffffff;
   --selected: #e2efea;
   --warn-text: #8a5300;
@@ -115,11 +118,12 @@
   --surface: #073642;
   --border: #124652;
   --fg: #eee8d5;
-  --muted: #93a1a1;
+  --muted: #adbaba;
   --accent: #2aa198;
+  --accent-text: #3ebdb3;
   --accent-fg: #002b36;
   --selected: #093a45;
-  --warn-text: #d9a400;
+  --warn-text: #e8b82a;
 }
 
 [data-palette="sol-light"] {
@@ -129,9 +133,10 @@
   --fg: #073642;
   --muted: #4c6269;
   --accent: #1f7a99;
+  --accent-text: #18657f;
   --accent-fg: #fdf6e3;
   --selected: #e6eedf;
-  --warn-text: #8f6b00;
+  --warn-text: #7a5a00;
 }
 
 [data-palette="dracula"] {
@@ -139,8 +144,9 @@
   --surface: #282a36;
   --border: #44475a;
   --fg: #f8f8f2;
-  --muted: #b4b9d6;
+  --muted: #bcc1dc;
   --accent: #bd93f9;
+  --accent-text: #c9a6fa;
   --accent-fg: #21222c;
   --selected: #3a3d52;
   --warn-text: #f1fa8c;
@@ -153,8 +159,9 @@
   --fg: #eceff4;
   --muted: #c5ccda;
   --accent: #88c0d0;
+  --accent-text: #88c0d0;
   --accent-fg: #2e3440;
-  --selected: #48526a;
+  --selected: #2c4655;
   --warn-text: #ebcb8b;
 }
 
@@ -163,14 +170,15 @@
   --surface: #282828;
   --border: #504945;
   --fg: #ebdbb2;
-  --muted: #bdae93;
+  --muted: #cdbfa2;
   --accent: #8ec07c;
+  --accent-text: #8ec07c;
   --accent-fg: #1d2021;
   --selected: #3c3836;
   --warn-text: #fabd2f;
 }
 
-/* The shades every palette derives from its ten colours. Declared with the palette, so a preview inside the page
+/* The shades every palette derives from its colours. Declared with the palette, so a preview inside the page
    mixes its own colours, not the ones of the page. */
 :root,
 [data-palette] {
@@ -182,7 +190,6 @@
   --border-strong: color-mix(in oklab, var(--border) 65%, var(--muted));
   --subtle: var(--muted);
   --accent-hover: color-mix(in oklab, var(--accent) 85%, var(--fg));
-  --accent-text: var(--accent);
   --accent-soft: var(--selected);
   --ring: var(--accent);
   --idle-text: var(--muted);

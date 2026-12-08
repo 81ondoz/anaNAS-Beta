@@ -19,8 +19,9 @@ import { DetailList } from "@/ui/layout";
 import { Dialog, DialogContent, Popover, PopoverContent, PopoverTrigger, toast, Tooltip } from "@/ui/overlay";
 import { themes, useTheme } from "@/ui/theme";
 import { AppIcon, type AppId } from "@/ui/app";
+import { Heading } from "@/ui/heading";
 
-import { setAppIntent, useApps, openApp } from "./registry";
+import { setAppIntent, useActions, useApps, openApp } from "./registry";
 
 // ---- Jobs ----
 
@@ -102,7 +103,7 @@ export function JobDialog({ id, onClose }: { id: string | null; onClose: () => v
               ]}
             />
             <div>
-              <h3 className="mb-1.5 text-xs font-medium text-muted">{t("jobs.log")}</h3>
+              <Heading className="mb-1.5 text-xs font-medium text-muted">{t("jobs.log")}</Heading>
               <ol className="max-h-64 overflow-auto rounded-lg bg-sunken p-3 font-mono text-xs leading-5">
                 {data.logs.length === 0 && <li className="text-muted">{t("jobs.logEmpty")}</li>}
                 {data.logs.map((line) => (
@@ -325,10 +326,14 @@ export function NotificationCentre() {
 
 const item = "flex h-10 cursor-default items-center gap-3 rounded-md px-3 text-sm text-fg outline-none select-none data-[selected=true]:bg-hover [&_svg]:size-4 [&_svg]:text-muted";
 
-/** Ctrl+K: every app and the common actions, by keyboard. Files, shares, users and settings are searched too. */
+/**
+ * Ctrl+K: every app, the actions the apps list in the registry and the common commands, by keyboard. An action
+ * opens its app on the dialog of the action. Files, shares, users and settings are searched too.
+ */
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t, i18n } = useTranslation();
   const apps = useApps();
+  const actions = useActions();
   const { setChoice } = useTheme();
   const admin = useIsAdmin();
   const run = (fn: () => void) => () => {
@@ -359,6 +364,13 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
           ))}
         </Command.Group>
         <Command.Group heading={t("palette.actions")}>
+          {actions.map(({ app, action }) => (
+            <Command.Item key={`${app}/${action.id}`} className={item} onSelect={run(() => openApp(app, action.id))}>
+              <AppIcon app={app} size={22} />
+              <span className="min-w-0 flex-1 truncate">{t(action.label)}</span>
+              <span className="shrink-0 text-xs text-muted">{t(`apps.${app}`)}</span>
+            </Command.Item>
+          ))}
           {admin && (
             <Command.Item className={item} onSelect={run(startTestJob)}>
               <Play />

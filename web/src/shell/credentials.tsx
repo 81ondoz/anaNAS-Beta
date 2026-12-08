@@ -16,6 +16,7 @@ import { setAppIntent, openApp } from "@/shell/registry";
 import { Button, IconButton } from "@/ui/button";
 import { Badge, Banner } from "@/ui/feedback";
 import { Field, Input, OtpInput } from "@/ui/form";
+import { Heading } from "@/ui/heading";
 import { ConfirmDialog, toast } from "@/ui/overlay";
 
 const ALGORITHMS: Record<number, string> = { [-7]: "ES256", [-8]: "EdDSA", [-257]: "RS256" };
@@ -113,10 +114,10 @@ export function Passkeys({ onLeave }: { onLeave: () => void }) {
   return (
     <section className="flex flex-col gap-3" aria-labelledby="passkeys-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 id="passkeys-title" className="flex items-center gap-2 text-sm font-semibold text-fg">
+        <Heading id="passkeys-title" className="flex items-center gap-2 text-sm font-semibold text-fg">
           <Fingerprint className="size-4 text-muted" />
           {t("credentials.passkeys")}
-        </h3>
+        </Heading>
         {usable && !options && (
           <Button size="sm" loading={busy} onClick={() => void begin()}>
             <Plus />
@@ -224,10 +225,10 @@ export function Phones() {
   return (
     <section className="flex flex-col gap-3" aria-labelledby="phones-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 id="phones-title" className="flex items-center gap-2 text-sm font-semibold text-fg">
+        <Heading id="phones-title" className="flex items-center gap-2 text-sm font-semibold text-fg">
           <Smartphone className="size-4 text-muted" />
           {t("credentials.phones")}
-        </h3>
+        </Heading>
         {!enrolling && (
           <Button
             size="sm"

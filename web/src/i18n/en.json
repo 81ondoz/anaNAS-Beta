@@ -526,7 +526,6 @@
   },
   "sample": {
     "searchPlaceholder": "Search files, shares, settings…",
-    "runningJobs": "Running jobs",
     "userMenu": "User menu",
     "signOut": "Sign out",
     "preferences": "Preferences",
@@ -2746,7 +2745,7 @@
     "next": "Next",
     "todo": "To do",
     "reopen": "Show the setup assistant",
-    "alreadyOpen": "The assistant is already shown on the desktop.",
+    "alreadyOpen": "The assistant is already open.",
     "allDone": "Every step is done: the assistant is not needed any more.",
     "sectionTitle": "Setup",
     "sectionLead": "The steps from the disks to a working share, a NAS user and the protection of the data.",

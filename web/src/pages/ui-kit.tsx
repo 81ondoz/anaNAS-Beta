@@ -37,6 +37,7 @@ import { cn } from "@/ui/cn";
 import { Badge, Banner, EmptyState, Kbd, Progress, Skeleton, Spinner, StatusBadge, StatusDot, type Status } from "@/ui/feedback";
 import { AdvancedForm, FormDialog, formDefaults, FormModeSwitch, GuidedForm, useFormMode, type FormSpec } from "@/ui/described-form";
 import { Checkbox, Field, Input, OtpInput, PasswordInput, RadioCards, Segmented, Select, Switch, Textarea } from "@/ui/form";
+import { HeadingScope } from "@/ui/heading";
 import { Card, DetailList, Separator, Stat, Stepper, Table, Tabs, TabsContent, TabsList, TabsTrigger, Td, Th, Tr } from "@/ui/layout";
 import {
   ConfirmDialog,
@@ -105,7 +106,9 @@ function Demo({ title, children, className }: { title: string; children: ReactNo
   return (
     <div>
       <h3 className="mb-2.5 text-xs font-medium tracking-wide text-subtle uppercase">{title}</h3>
-      <div className={cn("flex flex-wrap items-center gap-3", className)}>{children}</div>
+      <div className={cn("flex flex-wrap items-center gap-3", className)}>
+        <HeadingScope level={4}>{children}</HeadingScope>
+      </div>
     </div>
   );
 }
@@ -293,7 +296,7 @@ function WorkspacePreview() {
             <Kbd>K</Kbd>
           </span>
         </button>
-        <IconButton label={t("sample.runningJobs")} className="relative">
+        <IconButton label={t("jobs.titleCount", { count: 2 })} className="relative">
           <ListChecks />
           <span aria-hidden className="tabular absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-info text-[10px] font-semibold text-white">
             2
@@ -922,6 +925,36 @@ export function UiKitPage() {
                         <IconButton label="Actions" size="icon-sm">
                           <MoreHorizontal />
                         </IconButton>
+                      </Td>
+                    </Tr>
+                  ))}
+                </tbody>
+              </Table>
+            </Card>
+            {/* A table with less than 36rem is drawn as cards: on a phone, or in a narrow place like this one. */}
+            <Card title="Disks, where the table is narrow" flush className="max-w-sm">
+              <Table>
+                <thead>
+                  <tr>
+                    <Th>Device</Th>
+                    <Th>Model</Th>
+                    <Th numeric>Size</Th>
+                    <Th>Health</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(
+                    [
+                      ["/dev/sda", "WDC WD40EFAX", "4.0 TB", "ok"],
+                      ["/dev/sdb", "WDC WD40EFAX", "4.0 TB", "warn"],
+                    ] as const
+                  ).map(([dev, model, size, st]) => (
+                    <Tr key={dev}>
+                      <Td mono>{dev}</Td>
+                      <Td>{model}</Td>
+                      <Td numeric>{size}</Td>
+                      <Td>
+                        <StatusBadge status={st} />
                       </Td>
                     </Tr>
                   ))}

@@ -1,6 +1,6 @@
 # anaNAS Beta
 
-**Turn a Proxmox VE host into a NAS with a desktop-style web interface.**
+**Turn a Proxmox VE host into a NAS with a workspace web interface.**
 
 ZFS pools and snapshots, SMB / NFS / Time Machine shares, a web file manager, cloud synchronisation, iPhone backup,
 ransomware protection, notifications and UPS shutdown: managed from one interface, with the NAS running on the
@@ -57,13 +57,14 @@ The architecture, its eleven invariants and the security model are in [`docs/ARC
 
 ## Features
 
-### Desktop interface
-- Desktop with windows, dock, launcher and global search (**Ctrl+K**) across files, datasets, shares, users and settings.
-- English and Italian; light and dark theme; guided forms with an **Advanced** view for every option.
+### Workspace interface
+- A workspace, not a desktop: the apps in a navigation on the left, the ones you opened as tabs, a status bar with the
+  live figures of the host on every page, and a search (**Ctrl+K**) for apps and actions.
+- English and Italian; seven themes, light and dark; guided forms with an **Advanced** view for every option.
 - Setup assistant on first run: storage, first share, first user, protection.
 - Notification centre and a live view of running jobs.
 
-### Dashboard
+### Overview
 - Pool health and capacity with fill trend, CPU / RAM / ZFS ARC, network per interface, pool I/O.
 - Disk temperatures, active jobs, latest events, connected SMB users.
 

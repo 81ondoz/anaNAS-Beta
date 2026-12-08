@@ -11,6 +11,7 @@ import { formatBytes } from "@/lib/format";
 import { reportError } from "@/shell/centres";
 import { Button } from "@/ui/button";
 import { Banner, Badge } from "@/ui/feedback";
+import { Heading } from "@/ui/heading";
 import { ConfirmDialog, toast } from "@/ui/overlay";
 
 /** What zfs.disk.list found on a disk, one line per device; a short line when nothing was found. */
@@ -89,7 +90,7 @@ export function WipeDialog({ disk, onClose }: { disk: FreeDisk | null; onClose: 
             {[disk.model?.trim(), formatBytes(disk.size_bytes)].filter(Boolean).join(" · ")} · <code className="text-xs break-all">{disk.id}</code>
           </p>
           <div>
-            <h3 className="mb-1.5 text-xs font-medium text-muted">{t("storage.wipe.onDisk")}</h3>
+            <Heading className="mb-1.5 text-xs font-medium text-muted">{t("storage.wipe.onDisk")}</Heading>
             <DiskContents disk={disk} />
           </div>
           {blocker ? (

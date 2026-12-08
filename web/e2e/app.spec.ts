@@ -94,6 +94,15 @@ test("sign in, see live data and work with tabs", async ({ page }) => {
   await page.getByPlaceholder("Search apps and commands…").fill("overv");
   await page.keyboard.press("Enter");
   await expect(overview).toBeVisible();
+
+  // The search also runs the actions the apps list in the registry: the app opens on the dialog of the action.
+  await page.keyboard.press("Control+k");
+  await page.getByPlaceholder("Search apps and commands…").fill("new share");
+  await page.keyboard.press("Enter");
+  const share = page.getByRole("dialog", { name: "New share" });
+  await expect(share).toBeVisible();
+  await share.getByRole("button", { name: "Cancel" }).click();
+  await closeApp(page, page.locator("[data-app=shares]"));
   await closeApp(page, storage);
   await closeApp(page, page.locator("[data-app=snapshots]"));
 });

@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "./cn";
 import { StatusBadge, type Status } from "./feedback";
+import { Heading } from "./heading";
 
 export interface ChecklistItem {
   id: string;
@@ -34,7 +35,7 @@ export function Checklist({ items, open, onOpenChange, className }: ChecklistPro
         const expanded = open === item.id;
         return (
           <li key={item.id} className={cn("rounded-lg transition-colors duration-150", expanded && "bg-sunken/60")}>
-            <h3>
+            <Heading>
               <button
                 type="button"
                 aria-expanded={expanded}
@@ -48,7 +49,7 @@ export function Checklist({ items, open, onOpenChange, className }: ChecklistPro
                 </span>
                 <StatusBadge status={item.status}>{item.statusLabel}</StatusBadge>
               </button>
-            </h3>
+            </Heading>
             {expanded && (
               <div id={`checklist-${item.id}`} className="px-2.5 pt-1 pb-3 text-[13px] text-fg">
                 {item.children}

@@ -2,7 +2,7 @@
 
 // The setup assistant of after the first run, administrators are led from the disks to a working share,
 // then a NAS user and the protection steps. Each step links into the app that does it (or, for the pool, draws the
-// pool wizard and the disk wipe here). It stays beside the desktop while steps remain, can be folded away for the
+// pool wizard and the disk wipe here). It stays beside the workspace while steps remain, can be folded away for the
 // session, and closed for every administrator (PUT dismissed) — System → Setup brings it back.
 import { CircleCheck, CircleDashed, HardDrive, Minimize2, Share2, ShieldCheck, UserPlus, Wand2, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -17,6 +17,7 @@ import { shareable, useNasRoots } from "@/lib/roots";
 import { Button, IconButton } from "@/ui/button";
 import { Checklist } from "@/ui/checklist";
 import { Badge, Banner } from "@/ui/feedback";
+import { HeadingScope } from "@/ui/heading";
 import type { AppId } from "@/ui/app";
 
 import { AdoptionBanner } from "./adoption";
@@ -259,22 +260,24 @@ export default function SetupAssistantPanel() {
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto">
         {s.adoption_needed && <AdoptionBanner />}
-        <Checklist
-          className="p-2"
-          open={shown}
-          onOpenChange={(id) => setOpenStep(id as StepId | null)}
-          items={order.map((id) => {
-            const Step = body[id];
-            return {
-              id,
-              icon: icons[id],
-              title: t(`assistant.${id}.title`),
-              status: s.steps[id] ? "ok" : id === current ? "info" : "idle",
-              statusLabel: t(s.steps[id] ? "assistant.done" : id === current ? "assistant.next" : "assistant.todo"),
-              children: <Step state={s} />,
-            };
-          })}
-        />
+        <HeadingScope level={3}>
+          <Checklist
+            className="p-2"
+            open={shown}
+            onOpenChange={(id) => setOpenStep(id as StepId | null)}
+            items={order.map((id) => {
+              const Step = body[id];
+              return {
+                id,
+                icon: icons[id],
+                title: t(`assistant.${id}.title`),
+                status: s.steps[id] ? "ok" : id === current ? "info" : "idle",
+                statusLabel: t(s.steps[id] ? "assistant.done" : id === current ? "assistant.next" : "assistant.todo"),
+                children: <Step state={s} />,
+              };
+            })}
+          />
+        </HeadingScope>
         <p className="px-4 pb-4 text-xs text-subtle">{t("assistant.closeHint")}</p>
       </div>
     </aside>

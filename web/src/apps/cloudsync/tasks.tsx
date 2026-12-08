@@ -20,6 +20,7 @@ import { Table, Td, Th, Tr } from "@/ui/layout";
 import { Loaded } from "@/ui/loaded";
 import { ConfirmDialog, Dialog, DialogContent, Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, Popover, PopoverContent, PopoverTrigger, toast, Tooltip } from "@/ui/overlay";
 import { AppSection } from "@/ui/app";
+import { Heading } from "@/ui/heading";
 
 import { cloud, folderList, slug, taskJob, useConflicts, useRemotes, useTasks, type Remote, type RunResult, type Task, type TaskSpec } from "./api";
 
@@ -402,10 +403,10 @@ function PreviewOf({ entry, onRun, onResync }: { entry: Previewing[number]; onRu
   };
   return (
     <section className="flex flex-col gap-2" aria-label={entry.label}>
-      <h3 className="text-[13px] font-medium text-fg">
+      <Heading className="text-[13px] font-medium text-fg">
         {entry.label}
         {shown.mode && <span className="font-normal text-muted"> · {t("cloudsync.preview.resyncOf", { side: t(`cloudsync.resync.${shown.mode}`) })}</span>}
-      </h3>
+      </Heading>
       {!job || isActive(job) ? (
         <Progress value={job?.progress ?? 0} label={t("cloudsync.preview.running")} />
       ) : job.state !== "succeeded" ? (

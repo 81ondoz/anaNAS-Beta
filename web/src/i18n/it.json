@@ -526,7 +526,6 @@
   },
   "sample": {
     "searchPlaceholder": "Cerca file, condivisioni, impostazioni…",
-    "runningJobs": "Attività in corso",
     "userMenu": "Menu utente",
     "signOut": "Esci",
     "preferences": "Preferenze",
@@ -2746,7 +2745,7 @@
     "next": "Prossimo",
     "todo": "Da fare",
     "reopen": "Mostra l'assistente di configurazione",
-    "alreadyOpen": "L'assistente è già visibile sul desktop.",
+    "alreadyOpen": "L'assistente è già aperto.",
     "allDone": "Tutti i passaggi sono completati: l'assistente non serve più.",
     "sectionTitle": "Configurazione",
     "sectionLead": "I passaggi dai dischi a una condivisione funzionante, un utente del NAS e la protezione dei dati.",

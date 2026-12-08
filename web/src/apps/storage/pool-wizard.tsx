@@ -13,6 +13,7 @@ import { cn } from "@/ui/cn";
 import { FormDialog, formDefaults, type FormSpec, type FormValues } from "@/ui/described-form";
 import { Banner, type Status } from "@/ui/feedback";
 import { Checkbox, RadioCards } from "@/ui/form";
+import { Heading } from "@/ui/heading";
 import { DetailList, Stepper } from "@/ui/layout";
 import { Loaded } from "@/ui/loaded";
 import { Dialog, DialogContent, toast } from "@/ui/overlay";
@@ -63,7 +64,7 @@ function Unavailable({ disks }: { disks: FreeDisk[] }) {
   if (disks.length === 0) return null;
   return (
     <div>
-      <h3 className="mb-1.5 text-xs font-medium text-muted">{t("storage.wizard.unavailable", { count: disks.length })}</h3>
+      <Heading className="mb-1.5 text-xs font-medium text-muted">{t("storage.wizard.unavailable", { count: disks.length })}</Heading>
       <ul className="flex flex-col divide-y divide-border rounded-lg border border-border text-[13px]">
         {disks.map((d) => (
           <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-x-3 px-3 py-2">

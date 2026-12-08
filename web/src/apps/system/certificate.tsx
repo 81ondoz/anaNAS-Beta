@@ -17,6 +17,7 @@ import { Card, DetailList } from "@/ui/layout";
 import { Loaded } from "@/ui/loaded";
 import { Dialog, toast } from "@/ui/overlay";
 import { AppSection } from "@/ui/app";
+import { Heading } from "@/ui/heading";
 
 const KEYS = ["certificate"];
 const LETS_ENCRYPT = "https://acme-v02.api.letsencrypt.org/directory";
@@ -247,7 +248,7 @@ function InUse({ cert }: { cert: Cert }) {
           { label: t("system.cert.validUntil"), value: date(cert.not_after) },
         ]}
       />
-      <h4 className="mt-4 mb-1.5 text-xs font-medium text-muted">{t("system.cert.names")}</h4>
+      <Heading className="mt-4 mb-1.5 text-xs font-medium text-muted">{t("system.cert.names")}</Heading>
       <ul className="flex flex-wrap gap-1.5" aria-label={t("system.cert.names")}>
         {cert.names.map((n) => (
           <li key={n} className="rounded-md bg-sunken px-2 py-0.5 font-mono text-xs text-fg">
@@ -255,7 +256,7 @@ function InUse({ cert }: { cert: Cert }) {
           </li>
         ))}
       </ul>
-      <h4 className="mt-4 mb-1.5 text-xs font-medium text-muted">{t("system.cert.fingerprint")}</h4>
+      <Heading className="mt-4 mb-1.5 text-xs font-medium text-muted">{t("system.cert.fingerprint")}</Heading>
       <code className="block rounded-md bg-sunken px-2.5 py-2 font-mono text-xs leading-5 break-all text-fg">{cert.fingerprint_sha256.match(/.{2}/g)?.join(":")}</code>
       <p className="mt-1.5 text-xs text-muted">{t("system.cert.fingerprintHelp")}</p>
     </Card>

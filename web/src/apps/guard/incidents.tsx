@@ -16,6 +16,7 @@ import { Card, DetailList } from "@/ui/layout";
 import { Loaded } from "@/ui/loaded";
 import { Dialog, DialogContent, toast } from "@/ui/overlay";
 import { AppSection } from "@/ui/app";
+import { Heading } from "@/ui/heading";
 
 import { release, useGuard, when, type GuardIncident } from "./api";
 
@@ -148,7 +149,7 @@ function IncidentCard({ incident, onRelease, onRestore, canWrite }: { incident: 
           </Banner>
         )}
         <div>
-          <h4 className="mb-1.5 text-xs font-medium text-muted">{t("guard.incidents.holds")}</h4>
+          <Heading className="mb-1.5 text-xs font-medium text-muted">{t("guard.incidents.holds")}</Heading>
           {incident.holds.length === 0 ? (
             <p className="text-[13px] text-muted">{t("guard.incidents.noHolds")}</p>
           ) : (
@@ -168,7 +169,7 @@ function IncidentCard({ incident, onRelease, onRestore, canWrite }: { incident: 
           )}
         </div>
         <div>
-          <h4 className="mb-1.5 text-xs font-medium text-muted">{t("guard.incidents.evidence", { count: incident.files.length })}</h4>
+          <Heading className="mb-1.5 text-xs font-medium text-muted">{t("guard.incidents.evidence", { count: incident.files.length })}</Heading>
           {incident.files.length === 0 ? (
             <p className="text-[13px] text-muted">{t("guard.incidents.noFiles")}</p>
           ) : (

@@ -17,6 +17,7 @@ import { Card, DetailList, Table, Td, Th, Tr } from "@/ui/layout";
 import { Loaded } from "@/ui/loaded";
 import { DiskBay } from "@/ui/vdev";
 import { AppSection } from "@/ui/app";
+import { Heading } from "@/ui/heading";
 
 import { DiskContents, WipeButton, WipeDialog } from "./wipe";
 
@@ -117,15 +118,15 @@ function Details({ row, onClose, onWipe }: { row: Row; onClose: () => void; onWi
         />
         {row.zfs && !row.zfs.free && row.zfs.contents && (
           <div>
-            <h4 className="mb-1.5 flex items-center justify-between gap-2 text-xs font-medium text-muted">
+            <Heading className="mb-1.5 flex items-center justify-between gap-2 text-xs font-medium text-muted">
               {t("storage.wipe.onDisk")}
               {admin && <WipeButton disk={row.zfs} onWipe={onWipe} />}
-            </h4>
+            </Heading>
             <DiskContents disk={row.zfs} />
           </div>
         )}
         <div>
-          <h4 className="mb-1 text-xs font-medium text-muted">{t("storage.disk.smart")}</h4>
+          <Heading className="mb-1 text-xs font-medium text-muted">{t("storage.disk.smart")}</Heading>
           <p className="mb-2 text-xs text-subtle">{t("storage.disk.smartWhat")}</p>
           {!row.disk ? (
             <p className="text-[13px] text-muted">{t("storage.disk.smartNone")}</p>

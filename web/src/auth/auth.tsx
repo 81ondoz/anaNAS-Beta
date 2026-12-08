@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// The two screens before the desktop: the first run (create the administrator with its authenticator and
+// The two screens before the workspace: the first run (create the administrator with its authenticator and
 // recovery codes) and the sign-in. Passwords, the TOTP secret and the recovery codes live only in component
 // state: nothing here is written to the browser storage.
 import { useQuery } from "@tanstack/react-query";
@@ -201,7 +201,7 @@ export function Setup() {
           <Field label={t("setup.token")} hint={t("setup.tokenHint")} error={error?.code === "setup_token" ? errorMessage(error) : undefined}>
             <Input mono icon={KeyRound} value={token} onChange={(e) => setToken(e.target.value)} autoComplete="off" spellCheck={false} required autoFocus />
           </Field>
-          <code className="-mt-2 block overflow-x-auto rounded-md bg-sunken px-3 py-2 text-xs whitespace-nowrap text-muted">
+          <code className="-mt-2 block rounded-md bg-sunken px-3 py-2 text-xs break-all text-muted">
             pct exec &lt;vmid&gt; -- cat /var/lib/ananas/setup-token
           </code>
           <Field label={t("auth.username")} hint={t("setup.usernameHint")} error={username !== "" && !usernameOk ? t("setup.usernameInvalid") : undefined}>

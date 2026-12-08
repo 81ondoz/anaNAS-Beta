@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "./button";
 import { cn } from "./cn";
 import { Field, Input } from "./form";
+import { HeadingScope } from "./heading";
 
 // ---- Tooltip ----
 
@@ -139,7 +140,11 @@ export function DialogContent({ title, description, footer, size = "md", classNa
             <X className="size-4" />
           </DialogPrimitive.Close>
         </header>
-        {children && <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">{children}</div>}
+        {children && (
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+            <HeadingScope level={3}>{children}</HeadingScope>
+          </div>
+        )}
         {footer && <footer className="flex flex-wrap justify-end gap-2 rounded-b-xl border-t border-border bg-sunken/60 px-6 py-3.5">{footer}</footer>}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>

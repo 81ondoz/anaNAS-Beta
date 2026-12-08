@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 
 import { cn } from "./cn";
+import { Heading } from "./heading";
 
 /** The list of days. Give it a name ("Snapshots of tank/media"). */
 export function Timeline({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
@@ -20,10 +21,10 @@ export function TimelineDay({ label, aside, children }: { label: ReactNode; asid
     <li className="relative pb-4 last:pb-0">
       {/* The rail runs behind the heading and the dots, from this day to the next. */}
       <span aria-hidden className="absolute top-8 bottom-0 left-[calc(5.0625rem-0.5px)] w-px bg-border-strong" />
-      <h3 className="relative flex items-center gap-3 pb-1.5">
+      <Heading className="relative flex items-center gap-3 pb-1.5">
         <span className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-fg shadow-xs first-letter:uppercase">{label}</span>
         {aside && <span className="text-xs font-normal text-subtle">{aside}</span>}
-      </h3>
+      </Heading>
       <ol className="flex flex-col">{children}</ol>
     </li>
   );

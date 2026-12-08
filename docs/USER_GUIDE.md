@@ -1,6 +1,6 @@
 # anaNAS user guide
 
-anaNAS turns a Proxmox VE host into a NAS with a desktop-style web interface. The NAS
+anaNAS turns a Proxmox VE host into a NAS with a workspace web interface. The NAS
 engine (ZFS, Samba, NFS, rclone, libimobiledevice) runs on the Proxmox host itself; the interface and its logic run in
 a small container; the container reaches the host only through the Proxmox API (read-only) and the anaNAS agent, which
 accepts a fixed list of checked operations.
@@ -73,7 +73,7 @@ the interface uses a certificate of the anaNAS CA until you set a name and a cer
 The first page asks for the setup token (the installer prints the command that shows it: `pct exec <vmid> -- cat /var/lib/ananas/setup-token`) and creates the first administrator. A second factor
 (TOTP or a passkey) is optional and recommended.
 
-The setup assistant then opens beside the desktop. It walks through:
+The setup assistant then opens beside the workspace. It walks through:
 
 1. **Storage**: the free disks, what is on the used ones, and the pool to create (a mirror needs two disks). A disk
    that holds the system, is used by a Proxmox guest, is a member of an imported pool, holds LVM, RAID or LUKS, or is
@@ -92,7 +92,7 @@ share or account: nothing on the host is overwritten without that choice.
 
 | App | What it does |
 | --- | --- |
-| Dashboard | Pool health, capacity, CPU, memory, network, temperatures, the last events |
+| Overview | Pool health, capacity, CPU, memory, network, temperatures, the last events |
 | Storage | Pools (create, scrub, attach, replace a disk), datasets, disks with SMART, wipe of a used disk |
 | Snapshots | Snapshot schedules with retention, manual snapshots, clone and roll back |
 | Shares | Samba shares (Windows, macOS, Linux; Time Machine; Previous Versions), NFS exports, per-share networks |

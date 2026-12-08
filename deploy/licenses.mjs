@@ -71,6 +71,13 @@ if (goFrom) {
   listed = execFileSync("go", ["list", "-deps", "-f", "{{with .Module}}{{if not .Main}}{{.Path}}\t{{.Version}}\t{{.Dir}}{{end}}{{end}}",
     "./agent/cmd/ananas-agent", "./server/cmd/ananas-api"], { cwd: root, encoding: "utf8", env });
 }
+// The release is built with the toolchain go.mod names and the hosted run installs that one. The notices state the
+// standard library of that version, so a different Go here would write a file the hosted run refuses.
+const pinned = /^toolchain (\S+)\s*$/m.exec(readFileSync(join(root, "go.mod"), "utf8"))?.[1];
+if (pinned && pinned !== goVersion) {
+  console.error(`go.mod names the toolchain ${pinned} but Go here is ${goVersion}: build with that one, or name this one (go mod edit -toolchain=${goVersion})`);
+  process.exit(1);
+}
 entries.push({ kind: "Go", name: "Go standard library", version: goVersion, licence: "BSD-3-Clause", texts: [goLicence] });
 const modules = new Map();
 for (const line of listed.split("\n").filter(Boolean)) {

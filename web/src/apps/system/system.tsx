@@ -1111,7 +1111,7 @@ function Restore() {
             <span className="text-[13px] font-medium text-fg">
               {i + 1}. {s.title}
             </span>
-            <code className="block overflow-x-auto rounded-md bg-sunken px-3 py-2 font-mono text-xs whitespace-pre text-fg">{s.command}</code>
+            <code className="block rounded-md bg-sunken px-3 py-2 font-mono text-xs break-all whitespace-pre-wrap text-fg">{s.command}</code>
           </li>
         ))}
       </ol>

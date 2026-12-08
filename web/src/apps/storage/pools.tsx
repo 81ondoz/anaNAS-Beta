@@ -19,6 +19,7 @@ import { Menu, MenuContent, MenuItem, MenuLabel, MenuTrigger, toast } from "@/ui
 import { DiskBay, VdevGroup } from "@/ui/vdev";
 import { CapacityRing } from "@/ui/viz";
 import { AppSection } from "@/ui/app";
+import { Heading } from "@/ui/heading";
 
 import { PoolWizard, resilverTargets, type WizardTarget } from "./pool-wizard";
 
@@ -208,7 +209,7 @@ function PoolCard({ pool, onWizard }: { pool: Pool; onWizard: (t: WizardTarget) 
         <CapacityRing size={92} thickness={9} fraction={fraction} status={status === "ok" ? undefined : status} label={t("storage.pool.ring", { name: pool.name, percent: Math.round(fraction * 100) })} />
         <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate font-mono text-[15px] font-semibold text-fg">{pool.name}</h3>
+            <Heading className="truncate font-mono text-[15px] font-semibold text-fg">{pool.name}</Heading>
             <StatusBadge status={status}>{t(`dashboard.poolState.${pool.state}`, { defaultValue: pool.state })}</StatusBadge>
             {rebuilding && (
               <StatusBadge status="info" live>
@@ -265,7 +266,7 @@ function PoolCard({ pool, onWizard }: { pool: Pool; onWizard: (t: WizardTarget) 
       )}
 
       <div className="border-t border-border p-4">
-        <h4 className="mb-2 text-xs font-medium text-muted">{t("storage.pool.layout")}</h4>
+        <Heading sub className="mb-2 text-xs font-medium text-muted">{t("storage.pool.layout")}</Heading>
         <Layout pool={pool} onWizard={onWizard} />
       </div>
       <Scan pool={pool} />

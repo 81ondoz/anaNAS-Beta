@@ -5,6 +5,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "./cn";
+import { Heading } from "./heading";
 
 /** The five states every pool, disk, service and job maps to. */
 export type Status = "ok" | "warn" | "crit" | "info" | "idle";
@@ -48,17 +49,18 @@ export function StatusBadge({ status, children, live, className }: StatusBadgePr
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap",
+        "inline-flex h-6 max-w-full items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap",
         s.soft,
         s.text,
         className,
       )}
     >
-      <span className="relative flex size-1.5">
+      <span className="relative flex size-1.5 shrink-0">
         {live && <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-70", s.dot)} />}
         <span className={cn("relative inline-flex size-1.5 rounded-full", s.dot)} />
       </span>
-      {children ?? t(`status.${status}`)}
+      {/* A long text (a path, a name) is cut where the badge has no room, never drawn outside it. */}
+      <span className="truncate">{children ?? t(`status.${status}`)}</span>
     </span>
   );
 }
@@ -189,7 +191,7 @@ export function EmptyState({ icon: Icon, title, children, action, className }: E
       <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
         <Icon className="size-6" aria-hidden />
       </div>
-      <h3 className="text-[15px] font-semibold text-fg">{title}</h3>
+      <Heading className="text-[15px] font-semibold text-fg">{title}</Heading>
       {children && <p className="mt-1 max-w-sm text-[13px] text-muted">{children}</p>}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2">{action}</div>
     </div>

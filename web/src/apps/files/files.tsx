@@ -42,6 +42,7 @@ import { Checkbox, Input, Segmented, Select, Switch } from "@/ui/form";
 import { DetailList, Table, Td, Th, Tr } from "@/ui/layout";
 import { ConfirmDialog, Dialog, DialogContent, Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger, toast } from "@/ui/overlay";
 import { SidebarItem } from "@/ui/app";
+import { Heading } from "@/ui/heading";
 
 import {
   areaOf,
@@ -150,7 +151,7 @@ function UploadPanel() {
   return (
     <section aria-label={t("files.uploads")} className="max-h-48 shrink-0 overflow-auto border-t border-border bg-surface px-4 py-2">
       <header className="mb-1 flex items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold text-fg">{t("files.uploads")}</h3>
+        <Heading className="text-xs font-semibold text-fg">{t("files.uploads")}</Heading>
         {!busy && (
           <Button size="sm" variant="ghost" onClick={clearUploads}>
             {t("files.clearUploads")}
@@ -728,7 +729,7 @@ export default function Files() {
           <div className="flex justify-center">
             <EntryIcon share={share} path={one.path} entry={one.entry} size={one.entry.type === "dir" ? 64 : 160} className="max-h-40" />
           </div>
-          <h3 className="text-[13px] font-semibold break-all text-fg">{one.entry.name}</h3>
+          <Heading className="text-[13px] font-semibold break-all text-fg">{one.entry.name}</Heading>
           <DetailList
             items={[
               { label: t("files.col.type"), value: t(`files.kind.${kindOf(one.entry)}`) },
@@ -751,7 +752,7 @@ export default function Files() {
             </>
           ) : (
             <>
-              <h3 className="text-[13px] font-semibold break-all text-fg">{nameOf(path) || share}</h3>
+              <Heading className="text-[13px] font-semibold break-all text-fg">{nameOf(path) || share}</Heading>
               <DetailList
                 items={[
                   { label: t("files.shown"), value: t("files.items", { count: sorted.length }) },

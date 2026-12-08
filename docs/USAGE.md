@@ -3,10 +3,10 @@
 This tour goes from a freshly installed anaNAS to a working NAS: storage, a share, a user, protection, and the
 everyday apps. It assumes you have completed the first sign-in of [INSTALL.md](INSTALL.md).
 
-The interface is a desktop: open apps from the **launcher** (top-left) or the **dock**, move and resize their windows,
-and press **Ctrl+K** (⌘K on a Mac) to search apps, files, shares, users and settings. Notifications and running jobs
-are in the centres at the top-right. The language (English, Italian) and the theme (light, dark) are in your account
-menu. Forms show the common fields; **Advanced** shows every option.
+The interface is a workspace: open an app from the **navigation** on the left, and it stays as a **tab** until you
+close it, with what you were doing in it. Press **Ctrl+K** (⌘K on a Mac) to search apps and actions. Notifications,
+running jobs and the theme (seven, light and dark) are at the top-right; the language (English, Italian) is in your
+account menu. The bar at the bottom shows the state of the NAS and the live figures of the host on every page. Forms show the common fields; **Advanced** shows every option.
 
 ## 1. The setup assistant
 
@@ -38,7 +38,7 @@ You can fold or close the assistant and come back to it.
 
 ## 3. The apps
 
-### Dashboard
+### Overview
 Health at a glance: pools, capacity and fill trend, CPU, memory, network, disk temperatures, running jobs, latest
 events and who is connected over SMB. Widgets can be rearranged.
 

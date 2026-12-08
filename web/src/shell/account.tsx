@@ -13,6 +13,7 @@ import { errorMessage } from "@/lib/format";
 import { Button } from "@/ui/button";
 import { Banner, StatusBadge } from "@/ui/feedback";
 import { Checkbox, Field, OtpInput, PasswordInput } from "@/ui/form";
+import { Heading } from "@/ui/heading";
 import { DetailList, Separator } from "@/ui/layout";
 import { Dialog, DialogContent, toast } from "@/ui/overlay";
 
@@ -54,7 +55,7 @@ export function AccountDialog({ open, onOpenChange }: { open: boolean; onOpenCha
       setBusy(false);
     }
   };
-  // The session says whether the second factor is on: ask again, so the desktop warning follows.
+  // The session says whether the second factor is on: ask again, so the warning of the workspace follows.
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["session"] });
 
   const start = () =>
@@ -100,7 +101,7 @@ export function AccountDialog({ open, onOpenChange }: { open: boolean; onOpenCha
               />
               <Separator />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-fg">{t("account.totp")}</h3>
+                <Heading className="text-sm font-semibold text-fg">{t("account.totp")}</Heading>
                 <StatusBadge status={on ? "ok" : user.role === "admin" ? "warn" : "idle"}>{t(on ? "account.on" : "account.off")}</StatusBadge>
               </div>
               <p className="text-[13px] text-muted">{t(on ? "account.onBody" : "account.offBody")}</p>

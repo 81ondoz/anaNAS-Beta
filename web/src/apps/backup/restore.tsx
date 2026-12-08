@@ -13,6 +13,7 @@ import { formatBytes, relativeTime } from "@/lib/format";
 import { Button } from "@/ui/button";
 import { Banner, Progress, Skeleton } from "@/ui/feedback";
 import { Checkbox, Field, Input, RadioCards, Switch } from "@/ui/form";
+import { Heading } from "@/ui/heading";
 import { Stepper } from "@/ui/layout";
 import { DialogContent } from "@/ui/overlay";
 
@@ -170,7 +171,7 @@ export function RestoreWizard({ device: initial, version: preselected, onClose }
               {chosen && t("backup.restore.replacedBody", { date: versionDate(chosen).toLocaleString() })}
             </Banner>
             <div>
-              <h3 className="mb-2 text-[13px] font-semibold text-fg">{t("backup.restore.beforeTitle")}</h3>
+              <Heading className="mb-2 text-[13px] font-semibold text-fg">{t("backup.restore.beforeTitle")}</Heading>
               <ol className="flex flex-col gap-2.5 text-sm text-fg">
                 <li className="flex gap-2.5">
                   <Smartphone className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />

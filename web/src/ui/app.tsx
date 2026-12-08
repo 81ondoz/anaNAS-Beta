@@ -20,6 +20,7 @@ import {
 import { useId, type ReactNode } from "react";
 
 import { cn } from "./cn";
+import { HeadingScope } from "./heading";
 
 // ---- Brand ----
 
@@ -163,7 +164,15 @@ export function AppSections<T extends string>({ label, sections, value, onChange
           </SidebarItem>
         ))}
       </nav>
-      <div className="min-h-0 min-w-0 flex-1 overflow-auto border-t border-border">{children}</div>
+      {/* The scrolling part takes the focus itself, so the keyboard scrolls a section that has nothing to focus. */}
+      <div
+        role="group"
+        aria-label={sections.find((s) => s.id === value)?.label}
+        tabIndex={0}
+        className="min-h-0 min-w-0 flex-1 overflow-auto border-t border-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+      >
+        {children}
+      </div>
     </div>
   );
 }
@@ -179,7 +188,7 @@ export function AppSection({ title, description, action, children }: { title: Re
         </div>
         {action && <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div>}
       </header>
-      {children}
+      <HeadingScope level={3}>{children}</HeadingScope>
     </div>
   );
 }

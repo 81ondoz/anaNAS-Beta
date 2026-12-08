@@ -108,7 +108,7 @@ bash install.sh --release https://github.com/81ondoz/anaNAS-Beta/releases/latest
    (replace `120` with the container ID the installer printed).
 3. Create the **first administrator** (user name and password). A second factor (authenticator app or passkey) is
    optional and recommended: **Users & Groups → your account**.
-4. The **setup assistant** opens beside the desktop. Continue with [docs/USAGE.md](USAGE.md).
+4. The **setup assistant** opens beside the workspace. Continue with [docs/USAGE.md](USAGE.md).
 
 ## 4. Upgrade
 
